@@ -1,0 +1,426 @@
+{
+  "_meta": {
+    "file": "payloads/web_form_payload_sample.json",
+    "description": "Synthetic web-form intake payloads for the salesforce-pipeline-lead-routing repository. Records are raw, as a form would send them. Expected translation outcomes are held in a separate array so that the payload records stay uncontaminated.",
+    "batch_id": "BATCH-01",
+    "record_count": 15,
+    "data_notice": "All values are synthetic. Names, companies, and addresses are invented. All email addresses use the reserved example.com domain. No real prospect or customer data exists in this file.",
+    "payload_keys": [
+      "payload_id",
+      "first_name",
+      "last_name",
+      "email",
+      "company_name",
+      "country",
+      "region",
+      "company_size",
+      "currency",
+      "lead_source"
+    ],
+    "required_keys": [
+      "payload_id",
+      "last_name",
+      "company_name",
+      "country",
+      "company_size",
+      "currency"
+    ],
+    "optional_keys": [
+      "first_name",
+      "email",
+      "region",
+      "lead_source"
+    ],
+    "blank_definition": "A value is blank when the key is absent, the value is null, the value is an empty string, or the value contains only whitespace.",
+    "blank_variants_exercised": {
+      "empty_string": "PL-000008",
+      "absent_key": "PL-000009",
+      "null": "PL-000010"
+    },
+    "valid_country_set": [
+      "US",
+      "CA",
+      "MX",
+      "BR",
+      "GB",
+      "DE",
+      "FR",
+      "AE",
+      "IN",
+      "SG",
+      "AU",
+      "JP"
+    ],
+    "ordering_rule": "Records are processed in array order. A payload_id seen earlier in the batch makes every later occurrence a duplicate after normalization to uppercase.",
+    "record_identity_note": "payload_id is not unique in this batch by design. Records are identified by batch_seq, which is the 1-based position in the records array.",
+    "governing_documents": [
+      "DATA_GLOSSARY.md",
+      "docs/SEMANTIC_TRANSLATION_MAP.md",
+      "docs/SANDBOX_BUILD_RUNBOOK.md"
+    ],
+    "outcome_summary": {
+      "LOAD": 4,
+      "HOLD": 11,
+      "by_reason_code": {
+        "TR-MISSING": 3,
+        "TR-UNMAPPED": 1,
+        "TR-AMBIGUOUS": 1,
+        "TR-CONFLICT": 1,
+        "TR-STRADDLE": 1,
+        "TR-OVERLENGTH": 2,
+        "TR-DUPLICATE": 2
+      }
+    },
+    "companion_file": "payloads/lead_import_batch_01.csv"
+  },
+  "records": [
+    {
+      "payload_id": "PL-000001",
+      "first_name": "Ava",
+      "last_name": "Morgan",
+      "email": "ava.morgan@example.com",
+      "company_name": "Northwind Analytics",
+      "country": "United States",
+      "region": "North America",
+      "company_size": "51-200",
+      "currency": "USD",
+      "lead_source": "Web"
+    },
+    {
+      "payload_id": "PL-000002",
+      "first_name": "Ben",
+      "last_name": "Okafor",
+      "email": "ben.okafor@example.com",
+      "company_name": "Harbour Freight Systems",
+      "country": "U.K.",
+      "region": "Europe",
+      "company_size": "~120 employees",
+      "currency": "£",
+      "lead_source": "website"
+    },
+    {
+      "payload_id": "PL-000003",
+      "first_name": "Chloe",
+      "last_name": "Brandt",
+      "email": "chloe.brandt@example.com",
+      "company_name": "Desert Bloom Logistics",
+      "country": "UAE",
+      "region": "Middle East",
+      "company_size": "1001+",
+      "currency": "AED",
+      "lead_source": "Web"
+    },
+    {
+      "payload_id": "PL-000004",
+      "first_name": "Daniel",
+      "last_name": "Reyes",
+      "email": "daniel.reyes@example.com",
+      "company_name": "Lakeshore Robotics",
+      "country": "United States",
+      "region": "Europe",
+      "company_size": "201-500",
+      "currency": "USD",
+      "lead_source": "Web form"
+    },
+    {
+      "payload_id": "PL-000005",
+      "first_name": "Emma",
+      "last_name": "Tremblay",
+      "email": "emma.tremblay@example.com",
+      "company_name": "Maple Ridge Software",
+      "country": "CA",
+      "region": "North America",
+      "company_size": "11-50",
+      "currency": "C$",
+      "lead_source": "Web"
+    },
+    {
+      "payload_id": "PL-000006",
+      "first_name": "Farid",
+      "last_name": "Khan",
+      "email": "farid.khan@example.com",
+      "company_name": "Southern Cross Retail",
+      "country": "Australia",
+      "region": "Oceania",
+      "company_size": "11-50",
+      "currency": "$",
+      "lead_source": "Web"
+    },
+    {
+      "payload_id": "PL-000007",
+      "first_name": "Grace",
+      "last_name": "Iyer",
+      "email": "grace.iyer@example.com",
+      "company_name": "Deccan Cloud Services",
+      "country": "India",
+      "region": "Asia",
+      "company_size": "1-50",
+      "currency": "INR",
+      "lead_source": "Web"
+    },
+    {
+      "payload_id": "PL-000008",
+      "first_name": "Hannah",
+      "last_name": "",
+      "email": "hannah.weber@example.com",
+      "company_name": "Rheinblick Consulting",
+      "country": "Germany",
+      "region": "Europe",
+      "company_size": "51-200",
+      "currency": "EUR",
+      "lead_source": "Web"
+    },
+    {
+      "payload_id": "PL-000009",
+      "first_name": "Isabelle",
+      "last_name": "Laurent",
+      "email": "isabelle.laurent@example.com",
+      "company_name": "Atelier Lumiere Studio",
+      "country": "France",
+      "region": "EMEA",
+      "currency": "€",
+      "lead_source": "Web form"
+    },
+    {
+      "payload_id": "PL-000010",
+      "first_name": "Jun",
+      "last_name": "Tan",
+      "email": "jun.tan@example.com",
+      "company_name": "Marina Bay Freight",
+      "country": "Singapore",
+      "region": "Asia-Pacific",
+      "company_size": "201-500",
+      "currency": null,
+      "lead_source": "Web"
+    },
+    {
+      "payload_id": "PL-000011",
+      "first_name": "Kofi",
+      "last_name": "Okonkwo-Vanderbilt-Featherstonehaugh-Montgomery-Ravenscroft-Abernathy-Whittington",
+      "email": "kofi.okonkwo@example.com",
+      "company_name": "Gold Coast Payments",
+      "country": "Mexico",
+      "region": "Latin America",
+      "company_size": "11-50",
+      "currency": "USD",
+      "lead_source": "Web"
+    },
+    {
+      "payload_id": "PL-000012",
+      "first_name": "Liam",
+      "last_name": "Doyle",
+      "email": "liam.doyle@example.com",
+      "company_name": "Consolidated Regional Freight and Consolidated Regional Freight and Consolidated Regional Freight and Consolidated Regional Freight and Consolidated Regional Freight and Consolidated Regional Freight and Consolidated Regional Freight Holdings Group Limited",
+      "country": "United Kingdom",
+      "region": "UK and Ireland",
+      "company_size": "51-200",
+      "currency": "GBP",
+      "lead_source": "Web"
+    },
+    {
+      "payload_id": "PL-000013",
+      "first_name": "Noor",
+      "last_name": "Okonkwo-Vanderbilt-Featherstonehaugh-Montgomery-Ravenscroft-Abernathy-Whitington",
+      "email": "noor.okonkwo@example.com",
+      "company_name": "Boundary Test Industries",
+      "country": "Japan",
+      "region": "Asia",
+      "company_size": "51-200",
+      "currency": "USD",
+      "lead_source": "Web"
+    },
+    {
+      "payload_id": "PL-000001",
+      "first_name": "Ava",
+      "last_name": "Morgan",
+      "email": "ava.morgan@example.com",
+      "company_name": "Northwind Analytics",
+      "country": "United States",
+      "region": "North America",
+      "company_size": "51-200",
+      "currency": "USD",
+      "lead_source": "Web"
+    },
+    {
+      "payload_id": "pl-000005",
+      "first_name": "Olivier",
+      "last_name": "Tremblay",
+      "email": "olivier.tremblay@example.com",
+      "company_name": "Maple Ridge Software",
+      "country": "CA",
+      "region": "North America",
+      "company_size": "11-50",
+      "currency": "C$",
+      "lead_source": "Web"
+    }
+  ],
+  "expected_translation": [
+    {
+      "batch_seq": 1,
+      "payload_id": "PL-000001",
+      "outcome": "LOAD",
+      "reason_code": null,
+      "stopped_at_step": 10,
+      "translated": {
+        "Country_ISO_Code__c": "US",
+        "Geographic_Territory_Code__c": "NAM",
+        "Sales_Territory__c": "North America",
+        "NumberOfEmployees": 51,
+        "Account_Size_Tier__c": "T3_MID_MARKET",
+        "Billing_Currency_Code__c": "USD",
+        "LeadSource": "Web"
+      },
+      "test_purpose": "Seed record. Clean path, canonical-looking values."
+    },
+    {
+      "batch_seq": 2,
+      "payload_id": "PL-000002",
+      "outcome": "LOAD",
+      "reason_code": null,
+      "stopped_at_step": 10,
+      "translated": {
+        "Country_ISO_Code__c": "GB",
+        "Geographic_Territory_Code__c": "EMEA",
+        "Sales_Territory__c": "Europe, Middle East and Africa",
+        "NumberOfEmployees": 120,
+        "Account_Size_Tier__c": "T3_MID_MARKET",
+        "Billing_Currency_Code__c": "GBP",
+        "LeadSource": "Web"
+      },
+      "test_purpose": "Seed record. Four translations: U.K. to GB, ~120 employees to 120, GBP symbol to GBP, website to Web."
+    },
+    {
+      "batch_seq": 3,
+      "payload_id": "PL-000003",
+      "outcome": "HOLD",
+      "reason_code": "TR-UNMAPPED",
+      "stopped_at_step": 6,
+      "translated": null,
+      "test_purpose": "Seed record. Valid ISO 4217 currency (AED) outside the seven tokens."
+    },
+    {
+      "batch_seq": 4,
+      "payload_id": "PL-000004",
+      "outcome": "HOLD",
+      "reason_code": "TR-CONFLICT",
+      "stopped_at_step": 5,
+      "translated": null,
+      "test_purpose": "Seed record. Country United States contradicts region Europe, not a known divergence."
+    },
+    {
+      "batch_seq": 5,
+      "payload_id": "PL-000005",
+      "outcome": "LOAD",
+      "reason_code": null,
+      "stopped_at_step": 10,
+      "translated": {
+        "Country_ISO_Code__c": "CA",
+        "Geographic_Territory_Code__c": "NAM",
+        "Sales_Territory__c": "North America",
+        "NumberOfEmployees": 11,
+        "Account_Size_Tier__c": "T2_SMB",
+        "Billing_Currency_Code__c": "CAD",
+        "LeadSource": "Web"
+      },
+      "test_purpose": "Seed record. CA read as Canada, C$ resolves to CAD."
+    },
+    {
+      "batch_seq": 6,
+      "payload_id": "PL-000006",
+      "outcome": "HOLD",
+      "reason_code": "TR-AMBIGUOUS",
+      "stopped_at_step": 6,
+      "translated": null,
+      "test_purpose": "Seed record. Bare dollar symbol is ambiguous and is not guessed from country."
+    },
+    {
+      "batch_seq": 7,
+      "payload_id": "PL-000007",
+      "outcome": "HOLD",
+      "reason_code": "TR-STRADDLE",
+      "stopped_at_step": 7,
+      "translated": null,
+      "test_purpose": "Seed record. Size band 1-50 spans tiers T1_MICRO and T2_SMB."
+    },
+    {
+      "batch_seq": 8,
+      "payload_id": "PL-000008",
+      "outcome": "HOLD",
+      "reason_code": "TR-MISSING",
+      "stopped_at_step": 2,
+      "translated": null,
+      "test_purpose": "TR-MISSING variant: last_name present as an empty string."
+    },
+    {
+      "batch_seq": 9,
+      "payload_id": "PL-000009",
+      "outcome": "HOLD",
+      "reason_code": "TR-MISSING",
+      "stopped_at_step": 2,
+      "translated": null,
+      "test_purpose": "TR-MISSING variant: company_size key absent from the payload entirely."
+    },
+    {
+      "batch_seq": 10,
+      "payload_id": "PL-000010",
+      "outcome": "HOLD",
+      "reason_code": "TR-MISSING",
+      "stopped_at_step": 2,
+      "translated": null,
+      "test_purpose": "TR-MISSING variant: currency present with a null value."
+    },
+    {
+      "batch_seq": 11,
+      "payload_id": "PL-000011",
+      "outcome": "HOLD",
+      "reason_code": "TR-OVERLENGTH",
+      "stopped_at_step": 8,
+      "translated": null,
+      "test_purpose": "TR-OVERLENGTH: last_name is 81 characters, one over the 80 limit. Minimal pair with record 13."
+    },
+    {
+      "batch_seq": 12,
+      "payload_id": "PL-000012",
+      "outcome": "HOLD",
+      "reason_code": "TR-OVERLENGTH",
+      "stopped_at_step": 8,
+      "translated": null,
+      "test_purpose": "TR-OVERLENGTH: company_name is 256 characters, one over the 255 limit."
+    },
+    {
+      "batch_seq": 13,
+      "payload_id": "PL-000013",
+      "outcome": "LOAD",
+      "reason_code": null,
+      "stopped_at_step": 10,
+      "translated": {
+        "Country_ISO_Code__c": "JP",
+        "Geographic_Territory_Code__c": "APAC",
+        "Sales_Territory__c": "Asia-Pacific",
+        "NumberOfEmployees": 51,
+        "Account_Size_Tier__c": "T3_MID_MARKET",
+        "Billing_Currency_Code__c": "USD",
+        "LeadSource": "Web"
+      },
+      "test_purpose": "Boundary pass: last_name is exactly 80 characters and must load in full with no truncation. Minimal pair with record 11."
+    },
+    {
+      "batch_seq": 14,
+      "payload_id": "PL-000001",
+      "outcome": "HOLD",
+      "reason_code": "TR-DUPLICATE",
+      "stopped_at_step": 9,
+      "translated": null,
+      "test_purpose": "TR-DUPLICATE: exact resend of PL-000001 later in the same batch."
+    },
+    {
+      "batch_seq": 15,
+      "payload_id": "pl-000005",
+      "outcome": "HOLD",
+      "reason_code": "TR-DUPLICATE",
+      "stopped_at_step": 9,
+      "translated": null,
+      "test_purpose": "TR-DUPLICATE: lowercase variant pl-000005 normalizes to PL-000005, with a different contact. A conflicting duplicate, not a resend."
+    }
+  ]
+}

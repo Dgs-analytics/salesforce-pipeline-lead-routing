@@ -1,0 +1,219 @@
+# 📋 `salesforce-pipeline-lead-routing`
+
+**A Go-To-Market (GTM) data dictionary schema engineered inside an enterprise sandbox layout to automate relational lead classification and eliminate cross-platform data corruption.**
+
+> 📋 **[EXECUTIVE MEMO]**: *This repository documents a zero-script `Salesforce` build that converts unstructured marketing sign-up payloads into rigid, validated, territory-routed `Lead` records. Every artifact is a schema definition, a validation rule, a process map, or a data dictionary. No backend code, no custom `Apex`, and no integration middleware is used or required.*
+
+---
+
+## 📌 Repository Classification
+
+| Attribute | Value |
+|:---|:---|
+| **Portfolio Label** | `Standard Systems Project: Functional Relational Schema Build` |
+| **Operational Domain** | Revenue Operations (RevOps) System Logic |
+| **Build Environment** | Free `Salesforce Developer Edition` org, referred to in this repository as the `Salesforce Developer Sandbox` |
+| **Data Used** | Synthetic records only. No real prospect, customer, or employer data exists anywhere in this repository. |
+| **Coding Constraint** | Zero scripts. Logic is expressed as `Custom Objects`, `Lookup Relationships`, `Validation Rules`, `Lead Assignment Rules`, and `Queues`. |
+| **Skills Evidenced** | **Data Semantic & Translation Mapping** (Skill) and **"As-Is" / "To-Be" Gap Analysis** (Skill) |
+
+> ⚠️ **[TERMINOLOGY NOTE]**: In Salesforce's own vocabulary, a formal `Sandbox` is a copy of a paid production org. This repository uses "sandbox" in the practitioner sense of an isolated, disposable build environment. The org that hosts the build is a free `Salesforce Developer Edition` org, and no production org is involved.
+
+---
+
+## 🎯 The Operational Problem (Scenario Premise)
+
+This repository models the following scenario. It is a documented design exercise, not a report on a real employer's results.
+
+A fast-growing B2B SaaS startup is losing deals because raw marketing sign-ups are hitting the `CRM` as unorganized text fields. Incoming records lack region, company size, or currency markers. Sales operations managers spend 10 hours a week manually copy-pasting data across layouts to route leads to the correct regional sales representatives.
+
+| Failure Point | System Cause | Business Consequence |
+|:---|:---|:---|
+| Region is missing or free-typed | No controlled territory vocabulary at the point of entry | Lead lands with the wrong regional sales representative, or with none |
+| Company size is missing or free-typed | No rigid size classification | Enterprise and micro-account leads receive identical handling |
+| Currency marker is missing | No required currency field | Downstream pipeline value cannot be compared across regions |
+| Fields arrive as unstructured text | No field-level type, length, or domain constraint | Values are truncated, mistyped, or duplicated between platforms |
+| Routing is performed by hand | No automated assignment logic | Manual copy-paste effort of 10 hours per week (scenario premise) |
+
+---
+
+## 🛠️ Core Infrastructure Architecture
+
+| Layer | Tool | Role in This Repository | Primary Artifact |
+|:---|:---|:---|:---|
+| Build Environment | `Salesforce Developer Sandbox` | Hosts the custom schema, validation rules, and assignment logic | `docs/SANDBOX_BUILD_RUNBOOK.md` |
+| Process Mapping | `Miro` | Draws the `As-Is` and `To-Be` process lanes | `docs/AS_IS_TO_BE_GAP_ANALYSIS.md` |
+| Intake Format | `JSON` | Represents the raw web-form payload that the system must absorb | `payloads/web_form_payload_sample.json` |
+| Reporting Layer | `Metabase` | Displays pipeline movement from a `CSV` snapshot of the `Lead` object | `docs/METABASE_PIPELINE_VIEW.md` |
+| Documentation Layer | `Markdown` | Carries the data dictionary, runbook, and gap analysis | `DATA_GLOSSARY.md` |
+
+> ⚠️ **[OPERATIONAL SYSTEM TRAP]**: `Metabase` does not ship a native `Salesforce` connector. The reporting layer in this repository therefore reads a `CSV` export of a `Salesforce Reports` output. It is a snapshot view, not a live feed, and it is documented as such in `docs/METABASE_PIPELINE_VIEW.md`.
+
+---
+
+## 🧭 System Flow (Vertical Sequence)
+
+```text
+┌──────────────────────────────────────────────────────────────┐
+│  STAGE 1 — RAW INTAKE                                        │
+│  Unstructured JSON web-form payload                          │
+│  Free-typed country, company size, and currency values       │
+└──────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌──────────────────────────────────────────────────────────────┐
+│  STAGE 2 — SEMANTIC TRANSLATION                              │
+│  Each payload key is mapped to one typed Lead field          │
+│  Documented in docs/SEMANTIC_TRANSLATION_MAP.md              │
+└──────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌──────────────────────────────────────────────────────────────┐
+│  STAGE 3 — VALIDATION GATE                                   │
+│  Validation Rules reject incomplete or malformed records     │
+│  Documented in docs/VALIDATION_TEST_MATRIX.md                │
+└──────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌──────────────────────────────────────────────────────────────┐
+│  STAGE 4 — RELATIONAL CLASSIFICATION                         │
+│  Account_Size_Tier + Geographic_Territory_Code assigned      │
+│  Lead linked to its parent Sales_Territory record            │
+└──────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌──────────────────────────────────────────────────────────────┐
+│  STAGE 5 — AUTOMATED ROUTING                                 │
+│  Lead Assignment Rules place the record in a regional Queue  │
+└──────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌──────────────────────────────────────────────────────────────┐
+│  STAGE 6 — PIPELINE REPORTING                                │
+│  Salesforce Reports → CSV snapshot → Metabase view           │
+└──────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 🧱 Schema Entity Map
+
+Full field-level specifications (API names, data types, lengths, derivation logic) live in [`DATA_GLOSSARY.md`](DATA_GLOSSARY.md). This table is the executive view only.
+
+| Entity | Type | Relationship | Purpose |
+|:---|:---|:---|:---|
+| `Lead` | Standard Object | Child of `Sales_Territory__c` through a `Lookup Relationship` | Receives every translated intake record |
+| `Sales_Territory__c` | Custom Object | Parent | Controlled master list of territories, one record per `Geographic_Territory_Code` |
+| `Territory_Routing_Rule__c` | Custom Object | Child of `Sales_Territory__c` through a `Master-Detail Relationship` | Documents which country resolves to which territory and regional `Queue` |
+
+| Classification Field | API Name | Purpose |
+|:---|:---|:---|
+| Account Size Tier | `Account_Size_Tier__c` | Rigid company-size classification that replaces free-typed size text |
+| Geographic Territory Code | `Geographic_Territory_Code__c` | Rigid region classification that replaces free-typed region text |
+| Billing Currency Code | `Billing_Currency_Code__c` | Mandatory currency marker for cross-region pipeline comparison |
+
+> 📌 **[DESIGN OBJECTIVE]**: Field lengths in `DATA_GLOSSARY.md` are sized to the longest value in `payloads/web_form_payload_sample.json`, so that no payload value is truncated on write. This objective is tested in `docs/VALIDATION_TEST_MATRIX.md`.
+
+---
+
+## 🧠 Taxonomy Execution Layer
+
+### Skill 1 — Data Semantic & Translation Mapping
+
+| Dimension | Detail |
+|:---|:---|
+| **What it proves** | Messy external web-form language can be translated into rigid internal object logic without data loss |
+| **Input** | `JSON` keys and free-text values from the intake payload |
+| **Output** | A one-to-one mapping from every payload key to a typed `Lead` field, with a documented rule for every value that does not fit cleanly |
+| **Evidence file** | [`docs/SEMANTIC_TRANSLATION_MAP.md`](docs/SEMANTIC_TRANSLATION_MAP.md) |
+| **Companion file** | [`DATA_GLOSSARY.md`](DATA_GLOSSARY.md) |
+
+### Skill 2 — "As-Is" / "To-Be" Gap Analysis
+
+| Dimension | Detail |
+|:---|:---|
+| **What it proves** | A broken manual process can be mapped, redesigned, and costed in the gap between current and target state |
+| **Input** | The manual copy-paste routing workflow described in the scenario premise |
+| **Output** | A multi-lane `Miro` canvas showing the `As-Is` flow beside the `To-Be` validation and routing sequence, plus a written gap table |
+| **Evidence file** | [`docs/AS_IS_TO_BE_GAP_ANALYSIS.md`](docs/AS_IS_TO_BE_GAP_ANALYSIS.md) |
+| **Visual artifact** | `assets/miro_as_is_to_be_canvas.png` |
+
+---
+
+## 🛡️ Validation Rule Families
+
+Exact rule names, logic, and error messages are specified in [`docs/SANDBOX_BUILD_RUNBOOK.md`](docs/SANDBOX_BUILD_RUNBOOK.md). Test cases that prove each rule fires correctly are in [`docs/VALIDATION_TEST_MATRIX.md`](docs/VALIDATION_TEST_MATRIX.md).
+
+| Rule Family | Intent |
+|:---|:---|
+| Completeness | Block any `Lead` that lacks a country, a company-size signal, or a `Billing_Currency_Code__c` |
+| Domain Integrity | Block values that fall outside the controlled vocabulary for tier, territory, or currency |
+| Format Integrity | Block malformed codes and values that would corrupt a downstream platform |
+| Cross-Field Consistency | Block combinations that contradict each other, such as a country that does not belong to the selected territory |
+
+---
+
+## 📊 Visual Evidence
+
+| Asset | File | Source Platform |
+|:---|:---|:---|
+| `As-Is` / `To-Be` process canvas | `assets/miro_as_is_to_be_canvas.png` | `Miro` |
+| Object relationship diagram | `assets/schema_builder_relationships.png` | `Schema Builder` in the `Salesforce Developer Sandbox` |
+| Pipeline movement view | `assets/metabase_pipeline_view.png` | `Metabase` |
+
+![As-Is to To-Be process canvas](assets/miro_as_is_to_be_canvas.png)
+
+![Object relationship diagram](assets/schema_builder_relationships.png)
+
+![Pipeline movement view](assets/metabase_pipeline_view.png)
+
+---
+
+## 🗂️ Repository Directory Map
+
+```text
+salesforce-pipeline-lead-routing/
+│
+├── README.md                              ← Executive summary (this file)
+├── DATA_GLOSSARY.md                       ← Field-level data dictionary
+│
+├── docs/
+│   ├── SEMANTIC_TRANSLATION_MAP.md        ← Skill 1 evidence
+│   ├── AS_IS_TO_BE_GAP_ANALYSIS.md        ← Skill 2 evidence
+│   ├── SANDBOX_BUILD_RUNBOOK.md           ← Exact build steps in the Developer Edition org
+│   ├── VALIDATION_TEST_MATRIX.md          ← Rule-by-rule test cases
+│   ├── METABASE_PIPELINE_VIEW.md          ← Reporting layer specification
+│   └── LOCAL_ASSEMBLY_GUIDE.md            ← Local folder, Git, and publication procedure
+│
+├── payloads/
+│   ├── web_form_payload_sample.json       ← Synthetic raw intake data and expected outcomes
+│   └── lead_import_batch_01.csv           ← Translated records ready for the Data Import Wizard
+│
+└── assets/
+    ├── miro_as_is_to_be_canvas.png
+    ├── schema_builder_relationships.png
+    └── metabase_pipeline_view.png
+```
+
+---
+
+## 🚧 Scope Boundaries
+
+| This Repository Does | This Repository Does Not |
+|:---|:---|
+| Define the schema, validation, and routing logic declaratively | Contain `Apex`, `Python`, or any executable script |
+| Use synthetic data to prove each rule | Use or store real prospect or customer data |
+| Document a repeatable build in a free `Salesforce Developer Edition` org | Claim a live production deployment |
+| Present pipeline movement from a `CSV` snapshot in `Metabase` | Claim a real-time `Salesforce` to `Metabase` sync |
+| State the 10-hour weekly manual effort as a scenario premise | Claim a measured time saving from a real employer |
+
+> ⚠️ **[ENVIRONMENT RISK]**: Free `Salesforce Developer Edition` orgs can be terminated by Salesforce after a period of inactivity. The screenshots in `assets/` and the specifications in this repository are the durable record of the build. Capture them while the org is active.
+
+---
+
+## 🔁 Reproducing the Build
+
+1. Create a free `Salesforce Developer Edition` org.
+2. Follow [`docs/SANDBOX_BUILD_RUNBOOK.md`](docs/SANDBOX_BUILD_RUNBOOK.md) to create the objects, fields, relationships, and rules.
+3. Load the synthetic records described in [`docs/VALIDATION_TEST_MATRIX.md`](docs/VALIDATION_TEST_MATRIX.md) and confirm that each rule behaves as specified.
+4. Export the `Lead` report as a `CSV` and load it into `Metabase` as specified in [`docs/METABASE_PIPELINE_VIEW.md`](docs/METABASE_PIPELINE_VIEW.md). The build uses `Metabase Cloud` on a time-limited free trial, so `assets/metabase_pipeline_view.png` is the durable record of the dashboard.
