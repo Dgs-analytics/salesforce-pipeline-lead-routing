@@ -77,7 +77,7 @@ Complete every check before loading anything. A failed precondition invalidates 
 
 | # | Check | How to Confirm | Required State |
 |:--|:---|:---|:---|
-| P1 | `Country` field type | Open `Leads`, click `New`, and look at `Country` | A free-text box. If it is a dropdown, stop and apply `Change Request CR-01` from `docs/SANDBOX_BUILD_RUNBOOK.md`. |
+| P1 | `Country` field type | Open `Leads`, click `New`, and look at `Country` | A dropdown of countries, which is the state observed in this build, so `Change Request CR-01` from `docs/SANDBOX_BUILD_RUNBOOK.md` is applied: `Country` takes standard names and `Intake_Country_Raw__c` takes the raw alias. A plain text box would also work, because the tenth field is built either way. |
 | P2 | Validation rules active | `Setup` > `Object Manager` > `Lead` > `Validation Rules` | All nine rules shown as active, matching section 7.5 of the runbook |
 | P3 | Territory records | `Sales Territories` tab | 4 records, all `Is_Active__c` checked |
 | P4 | Routing rule rows | Sum of `Routing_Rule_Count__c` | 12 |
@@ -137,6 +137,7 @@ Repeat the procedure twice: first with `lead_import_pilot.csv`, then with `lead_
 | `Email` | Email | `Email` |
 | `Company` | Company | `Company` |
 | `Country` | Country | `Country` |
+| `Intake Country Raw` | Intake Country Raw | `Intake_Country_Raw__c` |
 | `Employees` | Employees | `NumberOfEmployees` |
 | `Lead Source` | Lead Source | `LeadSource` |
 | `Intake Source Payload ID` | Intake Source Payload ID | `Intake_Source_Payload_ID__c` |
@@ -161,7 +162,7 @@ Repeat the procedure twice: first with `lead_import_pilot.csv`, then with `lead_
 
 ### Manual Fallback
 
-If the wizard cannot load the lookup, create the four leads by hand with `Leads` > `New`, using the Expected Post-Load State table in `TS-00` as the values to enter. The raw `Country`, raw region, raw size, and raw currency values must be typed exactly as shown. If the wizard's assignment-rule option was unavailable, tick `Assign using active assignment rule` on the lead form where it is offered.
+If the wizard cannot load the lookup, create the four leads by hand with `Leads` > `New`, using the Expected Post-Load State table in `TS-00` as the values to enter. `Country` takes the standard name exactly as shown, and the raw country, raw region, raw size, and raw currency values must be typed exactly as shown. If the wizard's assignment-rule option was unavailable, tick `Assign using active assignment rule` on the lead form where it is offered.
 
 ---
 
@@ -202,6 +203,7 @@ Every negative case edits the **baseline lead** `PL-900100` and changes only the
 | Employees | `NumberOfEmployees` | `120` |
 | Lead Source | `LeadSource` | `Web` |
 | Intake Source Payload ID | `Intake_Source_Payload_ID__c` | `PL-900100` |
+| Intake Country Raw | `Intake_Country_Raw__c` | `United States` |
 | Intake Region Raw | `Intake_Region_Raw__c` | `North America` |
 | Intake Company Size Raw | `Intake_Company_Size_Raw__c` | `51-200` |
 | Intake Currency Raw | `Intake_Currency_Raw__c` | `USD` |
@@ -236,9 +238,10 @@ After the load, open each lead and compare every field.
 | `FirstName` | `Ava` | `Ben` | `Emma` | `Noor` |
 | `LastName` | `Morgan` | `Okafor` | `Tremblay` | `Okonkwo-Vanderbilt-Featherstonehaugh-Montgomery-Ravenscroft-Abernathy-Whitington` |
 | `Company` | `Northwind Analytics` | `Harbour Freight Systems` | `Maple Ridge Software` | `Boundary Test Industries` |
-| `Country` | `United States` | `U.K.` | `CA` | `Japan` |
+| `Country` | `United States` | `United Kingdom` | `Canada` | `Japan` |
 | `NumberOfEmployees` | 51 | 120 | 11 | 51 |
 | `LeadSource` | `Web` | `Web` | `Web` | `Web` |
+| `Intake_Country_Raw__c` | `United States` | `U.K.` | `CA` | `Japan` |
 | `Intake_Region_Raw__c` | `North America` | `Europe` | `North America` | `Asia` |
 | `Intake_Company_Size_Raw__c` | `51-200` | `~120 employees` | `11-50` | `51-200` |
 | `Intake_Currency_Raw__c` | `USD` | `£` | `C$` | `USD` |
@@ -406,7 +409,7 @@ After the load, open each lead and compare every field.
 | `TS-09b` | `Country_ISO_Code__c` = `KZ` (in no territory list) | Save blocked | Same message | Same field |
 | `TS-09c` | `Country_ISO_Code__c` = `CA` (in the `NAM` list) | Save **succeeds**. Restore to `US` afterwards. | None | None |
 
-> ⚠️ **[OPERATIONAL SYSTEM TRAP]**: Case `TS-09c` saves even though the lead's raw `Country` field still says `United States`. **No rule compares the raw country text to the translated code.** This is the "wrong but valid" class that `docs/SEMANTIC_TRANSLATION_MAP.md` lists as undetectable by the gate. The case is a deliberate demonstration of that limit, and a pass here means the limit exists exactly as documented.
+> ⚠️ **[OPERATIONAL SYSTEM TRAP]**: Case `TS-09c` saves even though the lead's `Country` and `Intake_Country_Raw__c` fields still say `United States`. **No rule compares the country text, raw or standard, to the translated code.** This is the "wrong but valid" class that `docs/SEMANTIC_TRANSLATION_MAP.md` lists as undetectable by the gate. The case is a deliberate demonstration of that limit, and a pass here means the limit exists exactly as documented.
 
 ---
 
@@ -419,23 +422,23 @@ Create each file in `VS Code` by pasting the text exactly as shown, saving it wi
 **File `restricted_picklist_test.csv`**
 
 ```csv
-First Name,Last Name,Email,Company,Country,Employees,Lead Source,Intake Source Payload ID,Intake Region Raw,Intake Company Size Raw,Intake Currency Raw,Country ISO Code,Billing Currency Code,Geographic Territory Code,Sales Territory
-Test,RestrictedCurrency,restricted.currency@example.com,Restricted Test Co,United States,120,Web,PL-900201,North America,51-200,AED,US,AED,NAM,North America
-Test,RestrictedTerritory,restricted.territory@example.com,Restricted Test Co,Australia,120,Web,PL-900202,Oceania,51-200,USD,AU,USD,ANZ,Asia-Pacific
+First Name,Last Name,Email,Company,Country,Employees,Lead Source,Intake Source Payload ID,Intake Country Raw,Intake Region Raw,Intake Company Size Raw,Intake Currency Raw,Country ISO Code,Billing Currency Code,Geographic Territory Code,Sales Territory
+Test,RestrictedCurrency,restricted.currency@example.com,Restricted Test Co,United States,120,Web,PL-900201,United States,North America,51-200,AED,US,AED,NAM,North America
+Test,RestrictedTerritory,restricted.territory@example.com,Restricted Test Co,Australia,120,Web,PL-900202,Australia,Oceania,51-200,USD,AU,USD,ANZ,Asia-Pacific
 ```
 
 **File `inactive_territory_test.csv`**
 
 ```csv
-First Name,Last Name,Email,Company,Country,Employees,Lead Source,Intake Source Payload ID,Intake Region Raw,Intake Company Size Raw,Intake Currency Raw,Country ISO Code,Billing Currency Code,Geographic Territory Code,Sales Territory
-Test,InactiveTerritory,inactive.territory@example.com,Inactive Test Co,Mexico,11,Web,PL-900150,Latin America,11-50,USD,MX,USD,LATAM,Latin America
+First Name,Last Name,Email,Company,Country,Employees,Lead Source,Intake Source Payload ID,Intake Country Raw,Intake Region Raw,Intake Company Size Raw,Intake Currency Raw,Country ISO Code,Billing Currency Code,Geographic Territory Code,Sales Territory
+Test,InactiveTerritory,inactive.territory@example.com,Inactive Test Co,Mexico,11,Web,PL-900150,Mexico,Latin America,11-50,USD,MX,USD,LATAM,Latin America
 ```
 
 **File `latam_probe.csv`**
 
 ```csv
-First Name,Last Name,Email,Company,Country,Employees,Lead Source,Intake Source Payload ID,Intake Region Raw,Intake Company Size Raw,Intake Currency Raw,Country ISO Code,Billing Currency Code,Geographic Territory Code,Sales Territory
-Test,LatamProbe,latam.probe@example.com,Latam Probe Co,Mexico,11,Web,PL-900140,Latin America,11-50,USD,MX,USD,LATAM,Latin America
+First Name,Last Name,Email,Company,Country,Employees,Lead Source,Intake Source Payload ID,Intake Country Raw,Intake Region Raw,Intake Company Size Raw,Intake Currency Raw,Country ISO Code,Billing Currency Code,Geographic Territory Code,Sales Territory
+Test,LatamProbe,latam.probe@example.com,Latam Probe Co,Mexico,11,Web,PL-900140,Mexico,Latin America,11-50,USD,MX,USD,LATAM,Latin America
 ```
 
 ### `TS-10` — Restricted Picklists (Discovery Test)
@@ -548,7 +551,7 @@ Also confirm that `Account_Size_Tier__c` cannot be typed into on the edit form. 
 | Case | Lead and Field | Expected Result |
 |:---|:---|:---|
 | `TS-15a` | `PL-000013`, `LastName` | The full 80-character value is stored, ending in `Whitington`. To confirm the length with no script: copy the value into a new `VS Code` file, press `End`, and read the column number in the status bar. It must show `81`, meaning 80 characters. |
-| `TS-15b` | `PL-000002`, `Intake_Currency_Raw__c` and `Country` | The currency shows `£`, not a garbled character. `Country` shows `U.K.`, not `GB`. |
+| `TS-15b` | `PL-000002`, `Intake_Currency_Raw__c`, `Intake_Country_Raw__c` and `Country` | The currency shows `£`, not a garbled character. `Intake_Country_Raw__c` shows `U.K.`, not `GB` and not `United Kingdom`. `Country` shows `United Kingdom`. |
 | `TS-15c` | `PL-000002`, `Intake_Company_Size_Raw__c` and `NumberOfEmployees` | The raw field shows `~120 employees` and the translated field shows `120` |
 
 > ⚠️ **[OPERATIONAL SYSTEM TRAP]**: If `TS-15b` shows a garbled character in place of `£`, the `Character Encoding` option was not set to `UTF-8`. Delete the affected lead, empty the `Recycle Bin`, and reload.

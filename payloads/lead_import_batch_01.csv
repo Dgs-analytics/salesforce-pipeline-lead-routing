@@ -1,5 +1,5 @@
-First Name,Last Name,Email,Company,Country,Employees,Lead Source,Intake Source Payload ID,Intake Region Raw,Intake Company Size Raw,Intake Currency Raw,Country ISO Code,Billing Currency Code,Geographic Territory Code,Sales Territory
-Ava,Morgan,ava.morgan@example.com,Northwind Analytics,United States,51,Web,PL-000001,North America,51-200,USD,US,USD,NAM,North America
-Ben,Okafor,ben.okafor@example.com,Harbour Freight Systems,U.K.,120,Web,PL-000002,Europe,~120 employees,£,GB,GBP,EMEA,"Europe, Middle East and Africa"
-Emma,Tremblay,emma.tremblay@example.com,Maple Ridge Software,CA,11,Web,PL-000005,North America,11-50,C$,CA,CAD,NAM,North America
-Noor,Okonkwo-Vanderbilt-Featherstonehaugh-Montgomery-Ravenscroft-Abernathy-Whitington,noor.okonkwo@example.com,Boundary Test Industries,Japan,51,Web,PL-000013,Asia,51-200,USD,JP,USD,APAC,Asia-Pacific
+First Name,Last Name,Email,Company,Country,Employees,Lead Source,Intake Source Payload ID,Intake Country Raw,Intake Region Raw,Intake Company Size Raw,Intake Currency Raw,Country ISO Code,Billing Currency Code,Geographic Territory Code,Sales Territory
+Ava,Morgan,ava.morgan@example.com,Northwind Analytics,United States,51,Web,PL-000001,United States,North America,51-200,USD,US,USD,NAM,North America
+Ben,Okafor,ben.okafor@example.com,Harbour Freight Systems,United Kingdom,120,Web,PL-000002,U.K.,Europe,~120 employees,£,GB,GBP,EMEA,"Europe, Middle East and Africa"
+Emma,Tremblay,emma.tremblay@example.com,Maple Ridge Software,Canada,11,Web,PL-000005,CA,North America,11-50,C$,CA,CAD,NAM,North America
+Noor,Okonkwo-Vanderbilt-Featherstonehaugh-Montgomery-Ravenscroft-Abernathy-Whitington,noor.okonkwo@example.com,Boundary Test Industries,Japan,51,Web,PL-000013,Japan,Asia,51-200,USD,JP,USD,APAC,Asia-Pacific

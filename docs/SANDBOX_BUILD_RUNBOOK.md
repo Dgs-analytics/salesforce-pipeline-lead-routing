@@ -39,7 +39,7 @@ Order matters. A later step cannot be completed until the earlier step it depend
 ```text
 ┌──────────────────────────────────────────────────────────────┐
 │  PHASE 0 — ORG CREATION AND PRE-FLIGHT CHECK                 │
-│  Sign up, log in, confirm the Country field is free text     │
+│  Sign up, log in, check the Country field type (CR-01)       │
 └──────────────────────────────────────────────────────────────┘
                               │
                               ▼
@@ -63,7 +63,7 @@ Order matters. A later step cannot be completed until the earlier step it depend
                               ▼
 ┌──────────────────────────────────────────────────────────────┐
 │  PHASE 4 — LEAD FIELDS AND LOOKUP FILTER                     │
-│  Nine custom fields, including the R1 lookup relationship    │
+│  Ten custom fields, including the R1 lookup relationship     │
 └──────────────────────────────────────────────────────────────┘
                               │
                               ▼
@@ -146,7 +146,7 @@ Phases 2, 3, and 4 all create fields. The procedure is the same each time, and e
 
 ### 0.3 Check the Country Field Setting
 
-This check decides whether the standard `Country` field accepts free text.
+This check decides whether the standard `Country` field accepts free text or only a fixed list of countries.
 
 1. Click the `App Launcher`, search for `Sales`, and open it.
 2. Click `Leads`, then `New`.
@@ -155,7 +155,7 @@ This check decides whether the standard `Country` field accepts free text.
 | What You See | Meaning | Action |
 |:---|:---|:---|
 | A plain text box where you can type any characters | `State and Country/Territory Picklists` is disabled, which is the expected state | Click `Cancel` and continue to Phase 1 |
-| A dropdown or searchable list of countries | `State and Country/Territory Picklists` is enabled | Click `Cancel`, then read **Change Request CR-01** below before continuing |
+| A dropdown or searchable list of countries | `State and Country/Territory Picklists` is enabled | Click `Cancel`, then read **Change Request CR-01** below. **Status in this build: this is what was observed, so CR-01 is applied.** |
 
 > ⚠️ **[OPERATIONAL SYSTEM TRAP]**: Some new orgs have `State and Country/Territory Picklists` enabled by default. `Salesforce` metadata documentation states that once the setting is enabled, it cannot be reversed. Do not enable the setting yourself. If your org already has it on, you cannot turn it off.
 
@@ -163,12 +163,14 @@ This check decides whether the standard `Country` field accepts free text.
 
 Apply this only if the check above showed a dropdown.
 
+> 📌 **[CHANGE STATUS]**: **`CR-01` is APPLIED.** The builder reported a dropdown in check 0.3 on 2026-11-16, so every document in this repository was amended in one pass: `DATA_GLOSSARY.md`, this runbook, `docs/SEMANTIC_TRANSLATION_MAP.md`, `docs/VALIDATION_TEST_MATRIX.md`, `docs/AS_IS_TO_BE_GAP_ANALYSIS.md`, `docs/METABASE_PIPELINE_VIEW.md`, `docs/LOCAL_ASSEMBLY_GUIDE.md`, and `payloads/lead_import_batch_01.csv`. A reader whose org shows a plain text box does not need this change, but building the tenth field anyway is harmless.
+
 | Item | Detail |
 |:---|:---|
 | **Problem** | `Country` rejects free-typed aliases such as `USA`. Standard `Country` values use full ISO names, so `United States` is accepted and `USA` is not. The glossary designates `Country` as `Raw-Preserved` text, which is now impossible. |
 | **Required Change** | Add a tenth `Lead` custom field, `Intake_Country_Raw__c`, `Text(255)`, `Raw-Preserved`, source payload key `country`. Set the standard `Country` value to the full country name during intake. |
 | **Documents to Update** | `DATA_GLOSSARY.md` (Group B table, custom field count 9 to 10), this runbook (Phase 4), `docs/SEMANTIC_TRANSLATION_MAP.md` |
-| **Authority** | Do not apply this change silently. Report the result of check 0.3 and request the amendment before proceeding. |
+| **Authority** | The change was not applied silently. The check result was reported first and the amendment was approved before any document changed. |
 
 ---
 
@@ -299,11 +301,11 @@ Follow steps 3 to 8 of the **Generic Field Creation Procedure**, adjusting for t
 
 ## Phase 4 — `Lead` Fields and Lookup Filter
 
-*Plain-language purpose: add the nine custom fields that capture raw values, hold rigid tokens, link each lead to its territory, and compute the size tier.*
+*Plain-language purpose: add the ten custom fields that capture raw values, hold rigid tokens, link each lead to its territory, and compute the size tier.*
 
-Create the nine fields in the order below using the **Generic Field Creation Procedure** from `Setup` > `Object Manager` > `Lead`. Fields L1 to L7 are straightforward. L8 includes the lookup filter. L9 must come last because its formula reads `NumberOfEmployees`.
+Create the ten fields in the order below using the **Generic Field Creation Procedure** from `Setup` > `Object Manager` > `Lead`. Fields L1 to L7 and L10 are straightforward. The numbering skips from L7 to L10 on purpose: `L10` was added by `Change Request CR-01` after L8 and L9 were already named, and renumbering would break references elsewhere in this repository. L8 includes the lookup filter. L9 must come last because its formula reads `NumberOfEmployees`.
 
-### 4.1 Fields L1 to L7
+### 4.1 Fields L1 to L7 and L10
 
 | # | Data Type | Field Label | Field Name (Enter This) | Length | Attributes | Description to Paste |
 |:--|:---|:---|:---|:---|:---|:---|
@@ -314,6 +316,7 @@ Create the nine fields in the order below using the **Generic Field Creation Pro
 | L5 | `Text` | `Country ISO Code` | `Country_ISO_Code` | 2 | None | `Intake-Translated. Payload key country. Two uppercase letters. Enforced by VR01, VR06, VR09.` |
 | L6 | `Picklist` | `Billing Currency Code` | `Billing_Currency_Code` | n/a | Select `Use global picklist value set`, then choose `Billing Currency Tokens`. If a `Restrict picklist to the values defined in the value set` checkbox is shown, tick it. | `Intake-Translated. Payload key currency. Enforced by VR03.` |
 | L7 | `Picklist` | `Geographic Territory Code` | `Geographic_Territory_Code` | n/a | Select `Enter values, with each value separated by a new line`, then enter `NAM`, `LATAM`, `EMEA`, `APAC`, one per line. Tick `Restrict picklist to the values defined in the value set`. | `Intake-Translated. Payload keys region and country. Routing key. Enforced by VR04, VR08, VR09.` |
+| L10 | `Text` | `Intake Country Raw` | `Intake_Country_Raw` | 255 | None | `Raw-Preserved. Payload key country. Added by CR-01. Audit trail only, never used for routing.` |
 
 ### 4.2 Field L8 — The Lookup Relationship (R1) With Its Filter
 
@@ -673,6 +676,7 @@ For every entry, leave `Do Not Reassign Owner` unticked and leave the email temp
 | `NumberOfEmployees` | `120` |
 | `LeadSource` | `Web` |
 | `Intake_Source_Payload_ID__c` | `PL-900001` |
+| `Intake_Country_Raw__c` | `USA` |
 | `Intake_Region_Raw__c` | `United States of America` |
 | `Intake_Company_Size_Raw__c` | `51-200` |
 | `Intake_Currency_Raw__c` | `US Dollars` |
@@ -733,7 +737,7 @@ For every entry, leave `Do Not Reassign Owner` unticked and leave the email temp
 | # | Check | Where to Look | Expected |
 |:--|:---|:---|:---|
 | 1 | Custom objects | `Setup` > `Object Manager`, filter by custom | `Sales_Territory__c` and `Territory_Routing_Rule__c` |
-| 2 | Custom fields on `Lead` | `Lead` > `Fields & Relationships`, filter by custom | 9 fields, API names matching `DATA_GLOSSARY.md` |
+| 2 | Custom fields on `Lead` | `Lead` > `Fields & Relationships`, filter by custom | 10 fields, API names matching `DATA_GLOSSARY.md` |
 | 3 | Custom fields on `Sales_Territory__c` | `Sales Territory` > `Fields & Relationships` | `Geographic_Territory_Code__c`, `Included_Country_Codes__c`, `Default_Billing_Currency_Code__c`, `Territory_Queue_API_Name__c`, `Is_Active__c`, `Routing_Rule_Count__c`, plus `Name` |
 | 4 | Fields on `Territory_Routing_Rule__c` | `Territory Routing Rule` > `Fields & Relationships` | `Sales_Territory__c`, `Country_ISO_Code__c`, `Target_Queue_API_Name__c`, `Rule_Priority__c`, plus `Name` |
 | 5 | Lookup filter | `Lead` > `Sales Territory` field > `Edit` | Filter active, type `Required` |
@@ -757,7 +761,7 @@ For every entry, leave `Do Not Reassign Owner` unticked and leave the email temp
 | `VR09` blocks every lead, including valid ones | `Included_Country_Codes__c` was entered without the leading and trailing pipe, or with backslashes | Re-enter the value as `\|US\|CA\|` without backslashes, so it reads `|US|CA|` |
 | `VR01` to `VR04` never fire on a blank picklist | `Use first value as default value` was ticked, or the field was marked required | Edit the field, untick the default option, and clear the required setting |
 | Saving a lead gives "duplicate value" on `Intake_Source_Payload_ID__c` | An earlier record or a Recycle Bin record already holds that payload ID | Delete the earlier record and empty it from the `Recycle Bin` |
-| `Country` rejects `United States` or any value on save | `State and Country/Territory Picklists` is enabled and the value does not match the list | Return to Phase 0.3 and **Change Request CR-01** |
+| `Country` rejects a value on save | `State and Country/Territory Picklists` is enabled and the value is not an exact standard country name, for example `USA` instead of `United States` | Enter the full standard name in `Country` and put the alias in `Intake_Country_Raw__c`, as set out in **Change Request CR-01** |
 | Lead stays with your own user after save | The assignment rule did not run | Use the fallback table in section 9.1 |
 | Lookup shows no territories | No territory record has `Is_Active__c` checked, or the territory records do not exist | Complete Phase 6.1 and tick `Is Active` |
 

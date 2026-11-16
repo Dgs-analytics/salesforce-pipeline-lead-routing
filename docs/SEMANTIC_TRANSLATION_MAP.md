@@ -37,7 +37,7 @@ The same real-world fact is named differently by the people and systems that tou
 
 | Concept | Payload Term (Marketing Form) | CRM Term (`Lead` Object) | Canonical Term | Governing Field | Definition Used in This Repository |
 |:---|:---|:---|:---|:---|:---|
-| Where the prospect is | `country` | `Country` | Country ISO Code | `Country_ISO_Code__c` | A two-letter code from `ISO 3166-1 alpha-2` identifying the prospect's country |
+| Where the prospect is | `country` | `Country` (standard name) and `Intake_Country_Raw__c` (raw) | Country ISO Code | `Country_ISO_Code__c` | A two-letter code from `ISO 3166-1 alpha-2` identifying the prospect's country |
 | Marketing geography | `region` | none | Intake Region Raw | `Intake_Region_Raw__c` | A free-typed geographic label with **no ownership meaning**. Evidence only. |
 | Sales ownership unit | none | none | Geographic Territory Code | `Geographic_Territory_Code__c` | A sales-ownership unit **defined by country membership**. This is the routing key. |
 | Company scale | `company_size` | `NumberOfEmployees` | Employees, then Account Size Tier | `NumberOfEmployees`, `Account_Size_Tier__c` | A whole number of employees, from which the tier is computed |
@@ -58,7 +58,7 @@ The same real-world fact is named differently by the people and systems that tou
 | 3 | `last_name` | `LastName` | none | `Pass-Through` | Rule Set 5 |
 | 4 | `email` | `Email` | none | `Pass-Through` | Rule Set 5 |
 | 5 | `company_name` | `Company` | none | `Pass-Through` | Rule Set 5 |
-| 6 | `country` | `Country` | `Country_ISO_Code__c` | `Alias-Resolve` | Rule Set 1 |
+| 6 | `country` | `Intake_Country_Raw__c` (as sent), and `Country` (standard name) | `Country_ISO_Code__c` | `Alias-Resolve` | Rule Set 1 |
 | 7 | `region` | `Intake_Region_Raw__c` | `Geographic_Territory_Code__c` (cross-check only) | `Alias-Resolve` plus `Cross-Check` | Rule Set 2 |
 | 8 | `company_size` | `Intake_Company_Size_Raw__c` | `NumberOfEmployees`, then `Account_Size_Tier__c` | `Band-To-Number` | Rule Set 3 |
 | 9 | `currency` | `Intake_Currency_Raw__c` | `Billing_Currency_Code__c` | `Alias-Resolve` | Rule Set 4 |
@@ -202,7 +202,7 @@ After normalization, a `country` value must match one alias in the table. Output
 
 > 📌 **[DESIGN ASSUMPTION]**: The alias table covers 12 countries because the build in `docs/SANDBOX_BUILD_RUNBOOK.md` seeds 12 routing rows. The territory country lists in `DATA_GLOSSARY.md` are wider. A country that is valid in a territory list but absent from this alias table is held back, not guessed.
 
-> ⚠️ **[CONDITIONAL AMENDMENT]**: If `Change Request CR-01` in `docs/SANDBOX_BUILD_RUNBOOK.md` is applied because the org's country picklist is already enabled, the raw `country` value moves to `Intake_Country_Raw__c`, and the standard `Country` field is set to the **Standard Country Name** column above. No other part of this rule set changes.
+> ⚠️ **[AMENDMENT APPLIED]**: `Change Request CR-01` in `docs/SANDBOX_BUILD_RUNBOOK.md` **is applied** in this build, because the org's country picklist is enabled. The raw `country` value is stored in `Intake_Country_Raw__c` exactly as sent, and the standard `Country` field is set to the **Standard Country Name** column above. No other part of this rule set changes. A record whose `country` has no alias is held under `TR-UNMAPPED`, so it never reaches the picklist and is never rejected by it.
 
 ---
 
@@ -456,11 +456,11 @@ Seven fully specified payload records. They are the first seven records of `payl
 
 For each record that loads, the raw fields keep exactly what the form sent.
 
-| `payload_id` | `Country` | `Intake_Region_Raw__c` | `Intake_Company_Size_Raw__c` | `Intake_Currency_Raw__c` | `LeadSource` |
-|:---|:---|:---|:---|:---|:---|
-| `PL-000001` | `United States` | `North America` | `51-200` | `USD` | `Web` |
-| `PL-000002` | `U.K.` | `Europe` | `~120 employees` | `£` | `Web` |
-| `PL-000005` | `CA` | `North America` | `11-50` | `C$` | `Web` |
+| `payload_id` | `Country` | `Intake_Country_Raw__c` | `Intake_Region_Raw__c` | `Intake_Company_Size_Raw__c` | `Intake_Currency_Raw__c` | `LeadSource` |
+|:---|:---|:---|:---|:---|:---|:---|
+| `PL-000001` | `United States` | `United States` | `North America` | `51-200` | `USD` | `Web` |
+| `PL-000002` | `United Kingdom` | `U.K.` | `Europe` | `~120 employees` | `£` | `Web` |
+| `PL-000005` | `Canada` | `CA` | `North America` | `11-50` | `C$` | `Web` |
 
 > 📌 **[DESIGN OBJECTIVE]**: Held records are never entered into `Salesforce`, so they never need to pass or fail a `Validation Rule`. The gate rules are tested separately in `docs/VALIDATION_TEST_MATRIX.md` by entering deliberately wrong **translated** values directly.
 

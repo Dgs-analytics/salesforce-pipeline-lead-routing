@@ -12,7 +12,7 @@
 |:---|:---|
 | **Build Environment** | Free `Salesforce Developer Edition` org, referred to in this repository as the `Salesforce Developer Sandbox` |
 | **Object Count** | 3 (`Lead`, `Sales_Territory__c`, `Territory_Routing_Rule__c`) |
-| **Custom Field Count on `Lead`** | 9 |
+| **Custom Field Count on `Lead`** | 10 |
 | **Validation Rule Count** | 9 (`VR01` to `VR09`) |
 | **Data Used** | Synthetic records only |
 | **Companion Files** | `docs/SEMANTIC_TRANSLATION_MAP.md`, `docs/SANDBOX_BUILD_RUNBOOK.md`, `docs/VALIDATION_TEST_MATRIX.md`, `payloads/web_form_payload_sample.json` |
@@ -72,23 +72,24 @@
 | Last Name | `LastName` | `Text` | 80 | Platform-required | `Intake-Translated` | `last_name` |
 | Email | `Email` | `Email` | 80 | None | `Intake-Translated` | `email` |
 | Company | `Company` | `Text` | 255 | Platform-required | `Intake-Translated` | `company_name` |
-| Country | `Country` | `Text` | 80 | None | `Raw-Preserved` | `country` |
+| Country | `Country` | `Picklist` (standard, org setting enabled) | Standard country list | Platform-enforced list | `Intake-Translated` | `country` |
 | Employees | `NumberOfEmployees` | `Number` | 8,0 | `VR02`, `VR05` | `Intake-Translated` | `company_size` |
 | Lead Source | `LeadSource` | `Picklist` | Standard value set | None | `Intake-Translated` | `lead_source` |
 | Owner | `OwnerId` | `Lookup` to `User` or `Queue` | n/a | None | `System` | None |
 
-> ⚠️ **[OPERATIONAL SYSTEM TRAP]**: The data type of the standard `Country` field depends on an org setting called `State and Country/Territory Picklists` in `Setup`. When that setting is enabled, `Country` becomes a picklist and rejects free-typed values such as `USA`. This build assumes the setting is **disabled** so `Country` stays free text and can hold raw payload values. Check the setting before loading any data. If it is enabled, the raw-alias tests in `docs/VALIDATION_TEST_MATRIX.md` will fail on import for the wrong reason.
+> ⚠️ **[OPERATIONAL SYSTEM TRAP]**: The data type of the standard `Country` field depends on an org setting called `State and Country/Territory Picklists` in `Setup`. In this build's org the setting is **enabled** (confirmed by the dropdown on the `Lead` form, recorded as `Change Request CR-01` in `docs/SANDBOX_BUILD_RUNBOOK.md`), and it cannot be switched off once enabled. `Country` therefore accepts only full standard names such as `United States`, `United Kingdom`, `Canada`, and `Japan`, and rejects aliases such as `USA`, `U.K.`, and `CA`. For that reason the alias exactly as the payload delivered it is kept in `Intake_Country_Raw__c` (Group B), and `Country` holds the translated standard name.
 
 ### Group B — Raw Capture and Trace Fields
 
 | Field Label | API Name | Data Type | Length | Enforcement | Derivation Type | Source Payload Key |
 |:---|:---|:---|:---|:---|:---|:---|
 | Intake Source Payload ID | `Intake_Source_Payload_ID__c` | `Text`, `External ID`, `Unique` | 40 | `VR07` | `Raw-Preserved` | `payload_id` |
+| Intake Country Raw | `Intake_Country_Raw__c` | `Text` | 255 | None | `Raw-Preserved` | `country` |
 | Intake Region Raw | `Intake_Region_Raw__c` | `Text` | 255 | None | `Raw-Preserved` | `region` |
 | Intake Company Size Raw | `Intake_Company_Size_Raw__c` | `Text` | 255 | None | `Raw-Preserved` | `company_size` |
 | Intake Currency Raw | `Intake_Currency_Raw__c` | `Text` | 255 | None | `Raw-Preserved` | `currency` |
 
-> 📌 **[DESIGN OBJECTIVE]**: The three `Intake_*_Raw__c` fields are sized at 255 characters, which is the maximum for a `Text` field. This is how the repository meets its zero-truncation objective for raw values. `Company` is also 255 characters. `Country` is 80 characters, which is a platform limit and is tested in `docs/VALIDATION_TEST_MATRIX.md`.
+> 📌 **[DESIGN OBJECTIVE]**: The four `Intake_*_Raw__c` fields are sized at 255 characters, which is the maximum for a `Text` field. This is how the repository meets its zero-truncation objective for raw values. `Company` is also 255 characters. `Country` is a platform picklist with no length setting, so it cannot hold a raw alias, which is why `Intake_Country_Raw__c` exists.
 
 ### Group C — Classification Fields
 
@@ -195,12 +196,18 @@ The block below traces one synthetic value from raw payload to routed record. Th
 
 ```text
 ┌──────────────────────────────────────────────────────────────┐
-│  RAW PAYLOAD KEY            country = "United States"        │
+│  RAW PAYLOAD KEY            country = "USA"                  │
 └──────────────────────────────────────────────────────────────┘
                               │
                               ▼
 ┌──────────────────────────────────────────────────────────────┐
-│  RAW-PRESERVED FIELD        Country = "United States"        │
+│  RAW-PRESERVED FIELD        Intake_Country_Raw__c = "USA"    │
+└──────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌──────────────────────────────────────────────────────────────┐
+│  TRANSLATED FIELD           Country = "United States"        │
+│  Standard country name from the Alias-Resolve step           │
 └──────────────────────────────────────────────────────────────┘
                               │
                               ▼

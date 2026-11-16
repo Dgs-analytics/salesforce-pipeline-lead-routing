@@ -318,6 +318,11 @@ grep -c "14-day free trial" docs/METABASE_PIPELINE_VIEW.md
 grep -c "GT-12" docs/AS_IS_TO_BE_GAP_ANALYSIS.md
 grep -c "VR09_Country_Belongs_To_Territory" DATA_GLOSSARY.md
 grep -c "record_count" payloads/web_form_payload_sample.json
+grep -c "Intake_Country_Raw__c" DATA_GLOSSARY.md
+grep -c "Intake_Country_Raw__c" docs/SEMANTIC_TRANSLATION_MAP.md
+grep -c "Intake_Country_Raw__c" docs/VALIDATION_TEST_MATRIX.md
+grep -c "Intake Country Raw" docs/METABASE_PIPELINE_VIEW.md
+grep -c "Intake Country Raw" payloads/lead_import_batch_01.csv
 wc -l payloads/lead_import_batch_01.csv
 ```
 
@@ -329,12 +334,17 @@ wc -l payloads/lead_import_batch_01.csv
 | `README.md`, `lead_import_batch_01.csv` | 1 | An older `README.md` |
 | `docs/SEMANTIC_TRANSLATION_MAP.md`, `N6` | 2 | An older copy without the blank-value rule |
 | `docs/SANDBOX_BUILD_RUNBOOK.md`, `Pipe-delimited list` | 1 | An older copy |
-| `docs/SANDBOX_BUILD_RUNBOOK.md`, `CR-01` | 3 | An older or altered copy |
+| `docs/SANDBOX_BUILD_RUNBOOK.md`, `CR-01` | 7 | An older copy, from before the `Country` dropdown change |
 | `docs/VALIDATION_TEST_MATRIX.md`, `47 cases` | 1 | An older copy that says 46 |
 | `docs/METABASE_PIPELINE_VIEW.md`, `14-day free trial` | 1 | A wrong file |
 | `docs/AS_IS_TO_BE_GAP_ANALYSIS.md`, `GT-12` | 1 | A wrong file |
 | `DATA_GLOSSARY.md`, `VR09_Country_Belongs_To_Territory` | 1 | A wrong file |
 | `payloads/web_form_payload_sample.json`, `record_count` | 1 | A wrong file |
+| `DATA_GLOSSARY.md`, `Intake_Country_Raw__c` | 4 | An older copy, from before the `Country` dropdown change |
+| `docs/SEMANTIC_TRANSLATION_MAP.md`, `Intake_Country_Raw__c` | 4 | An older copy |
+| `docs/VALIDATION_TEST_MATRIX.md`, `Intake_Country_Raw__c` | 6 | An older copy |
+| `docs/METABASE_PIPELINE_VIEW.md`, `Intake Country Raw` | 5 | An older copy |
+| `payloads/lead_import_batch_01.csv`, `Intake Country Raw` | 1 | An older `CSV` that would fail the import because `Country` holds aliases the dropdown rejects |
 | `payloads/lead_import_batch_01.csv`, line count | `5` followed by the file name | A modified file. The `CSV` must have a header and 4 data rows. |
 
 ### 4.3 Link Check

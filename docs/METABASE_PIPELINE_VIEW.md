@@ -111,7 +111,7 @@ The trial clock starts when the account is created. Everything that does not nee
 2. Click `New Report`.
 3. Select the report type `Leads`, then click `Start Report`.
 4. Set the report format to `Tabular` if it is not already.
-5. Add the 12 columns below, in this order, using the `Outline` panel.
+5. Add the 13 columns below, in this order, using the `Outline` panel.
 
 | # | Column Label in the Report | Source Field |
 |:---|:---|:---|
@@ -127,6 +127,7 @@ The trial clock starts when the account is created. Everything that does not nee
 | 10 | `Intake Region Raw` | `Intake_Region_Raw__c` |
 | 11 | `Intake Company Size Raw` | `Intake_Company_Size_Raw__c` |
 | 12 | `Intake Currency Raw` | `Intake_Currency_Raw__c` |
+| 13 | `Intake Country Raw` | `Intake_Country_Raw__c` |
 
 6. In `Filters`, set `Show Me` to `All leads` and set the date range to `All Time`.
 7. Click `Save`, and enter the values below.
@@ -208,6 +209,7 @@ The trial clock starts when the account is created. Everything that does not nee
 | `Intake Region Raw` | `Intake_Region_Raw__c` | Text |
 | `Intake Company Size Raw` | `Intake_Company_Size_Raw__c` | Text |
 | `Intake Currency Raw` | `Intake_Currency_Raw__c` | Text |
+| `Intake Country Raw` | `Intake_Country_Raw__c` | Text |
 
 | Check | Pass Condition |
 |:---|:---|
@@ -215,6 +217,7 @@ The trial clock starts when the account is created. Everything that does not nee
 | `Employees` type | Number, so averages and sums work |
 | `Intake Company Size Raw` for `PL-000001` | `51-200` exactly, **not** a date |
 | `Intake Currency Raw` for `PL-000002` | `£` |
+| `Intake Country Raw` for `PL-000002` | `U.K.`, while `Country` for the same row shows `United Kingdom` |
 | `Sales Territory` for `PL-000002` | `Europe, Middle East and Africa`, in a single cell |
 
 > ⚠️ **[OPERATIONAL SYSTEM TRAP]**: `Metabase` guesses column types and may rename columns slightly. The display names above are what the upload is expected to show. If a name differs, use the name that appears on screen in every card below, and note the difference in the Known Limits table of your own run.
@@ -341,16 +344,16 @@ Every question starts from `New` > `Question`, then selecting the uploaded table
 | Setting | Entry |
 |:---|:---|
 | **Title** | `Raw Value to Translated Token Audit` |
-| **Columns to keep** | `Intake Source Payload ID`, `Country`, `Country ISO Code`, `Intake Region Raw`, `Geographic Territory Code`, `Intake Company Size Raw`, `Employees`, `Account Size Tier`, `Intake Currency Raw`, `Billing Currency Code` |
+| **Columns to keep** | `Intake Source Payload ID`, `Intake Country Raw`, `Country`, `Country ISO Code`, `Intake Region Raw`, `Geographic Territory Code`, `Intake Company Size Raw`, `Employees`, `Account Size Tier`, `Intake Currency Raw`, `Billing Currency Code` |
 | **Sort** | Ascending by `Intake Source Payload ID` |
 | **Visualization** | `Table` |
 
-| `Intake Source Payload ID` | `Country` | `Country ISO Code` | `Intake Region Raw` | `Geographic Territory Code` | `Intake Company Size Raw` | `Employees` | `Account Size Tier` | `Intake Currency Raw` | `Billing Currency Code` |
-|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|
-| `PL-000001` | `United States` | `US` | `North America` | `NAM` | `51-200` | 51 | `T3_MID_MARKET` | `USD` | `USD` |
-| `PL-000002` | `U.K.` | `GB` | `Europe` | `EMEA` | `~120 employees` | 120 | `T3_MID_MARKET` | `£` | `GBP` |
-| `PL-000005` | `CA` | `CA` | `North America` | `NAM` | `11-50` | 11 | `T2_SMB` | `C$` | `CAD` |
-| `PL-000013` | `Japan` | `JP` | `Asia` | `APAC` | `51-200` | 51 | `T3_MID_MARKET` | `USD` | `USD` |
+| `Intake Source Payload ID` | `Intake Country Raw` | `Country` | `Country ISO Code` | `Intake Region Raw` | `Geographic Territory Code` | `Intake Company Size Raw` | `Employees` | `Account Size Tier` | `Intake Currency Raw` | `Billing Currency Code` |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| `PL-000001` | `United States` | `United States` | `US` | `North America` | `NAM` | `51-200` | 51 | `T3_MID_MARKET` | `USD` | `USD` |
+| `PL-000002` | `U.K.` | `United Kingdom` | `GB` | `Europe` | `EMEA` | `~120 employees` | 120 | `T3_MID_MARKET` | `£` | `GBP` |
+| `PL-000005` | `CA` | `Canada` | `CA` | `North America` | `NAM` | `11-50` | 11 | `T2_SMB` | `C$` | `CAD` |
+| `PL-000013` | `Japan` | `Japan` | `JP` | `Asia` | `APAC` | `51-200` | 51 | `T3_MID_MARKET` | `USD` | `USD` |
 
 ---
 

@@ -187,9 +187,9 @@ The baseline is the scenario premise from `README.md`. It is restated here so th
 ┌──────────────────────────────────────────────────────────────┐
 │  T4 — [AUTO] LOAD THE LEAD                                   │
 │  Lane: Salesforce                                            │
-│  Raw fields: Intake_Region_Raw__c,                           │
+│  Raw fields: Intake_Country_Raw__c, Intake_Region_Raw__c,    │
 │    Intake_Company_Size_Raw__c, Intake_Currency_Raw__c        │
-│  Translated: Country_ISO_Code__c, NumberOfEmployees,         │
+│  Translated: Country, Country_ISO_Code__c, NumberOfEmployees,│
 │    Billing_Currency_Code__c, Geographic_Territory_Code__c,   │
 │    Sales_Territory__c                                        │
 └──────────────────────────────────────────────────────────────┘
@@ -507,7 +507,7 @@ Attach one sticky note, 160 by 120 pixels, fill `#FFFDE7`, directly beneath each
 | Attach Beneath | Sticky Note Text |
 |:---|:---|
 | `T2` | `Rule Sets 1 to 5 in SEMANTIC_TRANSLATION_MAP.md` |
-| `T4` | `Raw: Intake_Region_Raw__c, Intake_Company_Size_Raw__c, Intake_Currency_Raw__c. Translated: Country_ISO_Code__c, NumberOfEmployees, Billing_Currency_Code__c, Geographic_Territory_Code__c, Sales_Territory__c` |
+| `T4` | `Raw: Intake_Country_Raw__c, Intake_Region_Raw__c, Intake_Company_Size_Raw__c, Intake_Currency_Raw__c. Translated: Country, Country_ISO_Code__c, NumberOfEmployees, Billing_Currency_Code__c, Geographic_Territory_Code__c, Sales_Territory__c` |
 | `T5` | `Gate: VR01 to VR09` |
 | `T6` | `Formula-Derived: T1_MICRO, T2_SMB, T3_MID_MARKET, T4_ENTERPRISE` |
 | `T7` | `Queues: Lead_Queue_NAM, Lead_Queue_LATAM, Lead_Queue_EMEA, Lead_Queue_APAC, Lead_Queue_Unrouted` |
@@ -608,7 +608,7 @@ All data shown is synthetic or generic.
 |:---|:---|:---|:---|
 | `T2` Translate | `Country_ISO_Code__c`, `Billing_Currency_Code__c`, `Geographic_Territory_Code__c`, `NumberOfEmployees` | `TR-` codes | `docs/SEMANTIC_TRANSLATION_MAP.md` |
 | `T3` Exception review | None stored | `TR-MISSING`, `TR-UNMAPPED`, `TR-AMBIGUOUS`, `TR-CONFLICT`, `TR-STRADDLE`, `TR-OVERLENGTH`, `TR-DUPLICATE` | `docs/SEMANTIC_TRANSLATION_MAP.md` |
-| `T4` Load | All nine custom `Lead` fields | None | `DATA_GLOSSARY.md` |
+| `T4` Load | All ten custom `Lead` fields | None | `DATA_GLOSSARY.md` |
 | `T5` Gate | `Country_ISO_Code__c`, `NumberOfEmployees`, `Billing_Currency_Code__c`, `Geographic_Territory_Code__c`, `Sales_Territory__c`, `Intake_Source_Payload_ID__c` | `VR01` to `VR09` | `docs/SANDBOX_BUILD_RUNBOOK.md`, Phase 7 |
 | `T6` Classify | `Account_Size_Tier__c`, `NumberOfEmployees` | Formula | `docs/SANDBOX_BUILD_RUNBOOK.md`, section 4.3 |
 | `T7` Route | `Geographic_Territory_Code__c`, `OwnerId` | `Lead Assignment Rules` entries 1 to 5 | `docs/SANDBOX_BUILD_RUNBOOK.md`, Phase 8 |
