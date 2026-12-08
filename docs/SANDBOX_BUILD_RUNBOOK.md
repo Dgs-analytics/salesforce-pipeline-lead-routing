@@ -697,6 +697,7 @@ For every entry, leave `Do Not Reassign Owner` unticked and leave the email temp
 
 | Fallback Order | Action |
 |:---|:---|
+| 0 | Preferred route in the recorded build: load the lead through the `Data Import Wizard` and choose the `Territory Routing` rule in the assignment-rule dropdown on its first screen. `docs/VALIDATION_TEST_MATRIX.md` documents this as routing branch A, and it routed every lead correctly. |
 | 1 | Open `Setup` > `Object Manager` > `Lead` > `Page Layouts` > `Lead Layout`. In the fields palette, look for a field named `Assign using active assignment rule`. If it is present, drag it onto the layout, save, then edit the smoke-test lead, tick it, and save again. |
 | 2 | If the field is not in the palette, note that fact. Do not invent a workaround. Report it so the routing evidence can be produced through a different load path. |
 
@@ -730,14 +731,14 @@ For every entry, leave `Do Not Reassign Owner` unticked and leave the email temp
 5. Capture a screenshot showing the three objects and the two relationship lines.
 6. Save it as `schema_builder_relationships.png` inside the `assets/` folder of the repository.
 
-> ⚠️ **[OPERATIONAL SYSTEM TRAP]**: `Schema Builder` shows many standard `Lead` fields by default. Use its field display filter to reduce the `Lead` box to the custom fields where possible, so the screenshot shows the nine custom fields clearly rather than dozens of standard ones.
+> ⚠️ **[OPERATIONAL SYSTEM TRAP]**: `Schema Builder` has no field filter in the recorded org, so the `Lead` box lists every standard and custom field. Do not try to hide fields. Capture the whole canvas, then crop the image so the three objects and the two relationship lines stay legible, and keep the custom fields in view.
 
 ### 10.2 Final Verification Checklist
 
 | # | Check | Where to Look | Expected |
 |:--|:---|:---|:---|
 | 1 | Custom objects | `Setup` > `Object Manager`, filter by custom | `Sales_Territory__c` and `Territory_Routing_Rule__c` |
-| 2 | Custom fields on `Lead` | `Lead` > `Fields & Relationships`, filter by custom | 10 fields, API names matching `DATA_GLOSSARY.md` |
+| 2 | Custom fields on `Lead` | `Lead` > `Fields & Relationships`, filter by custom | 15 custom fields: the 10 built here, with API names matching `DATA_GLOSSARY.md`, plus 5 that ship with the org (`Product Interest`, `Current Generator(s)`, `SIC Code`, `Primary` and `Number of Locations`). Leave the 5 alone. |
 | 3 | Custom fields on `Sales_Territory__c` | `Sales Territory` > `Fields & Relationships` | `Geographic_Territory_Code__c`, `Included_Country_Codes__c`, `Default_Billing_Currency_Code__c`, `Territory_Queue_API_Name__c`, `Is_Active__c`, `Routing_Rule_Count__c`, plus `Name` |
 | 4 | Fields on `Territory_Routing_Rule__c` | `Territory Routing Rule` > `Fields & Relationships` | `Sales_Territory__c`, `Country_ISO_Code__c`, `Target_Queue_API_Name__c`, `Rule_Priority__c`, plus `Name` |
 | 5 | Lookup filter | `Lead` > `Sales Territory` field > `Edit` | Filter active, type `Required` |
@@ -745,7 +746,7 @@ For every entry, leave `Do Not Reassign Owner` unticked and leave the email temp
 | 7 | Territory records | `Sales Territories` tab | 4 records, all `Is_Active__c` checked |
 | 8 | Routing rule rows | Sum of `Routing_Rule_Count__c` | 12 |
 | 9 | Validation rules | `Lead` > `Validation Rules` | 9 active rules matching section 7.5 |
-| 10 | Assignment rule | `Setup` > `Lead Assignment Rules` | `Territory Routing` active, 5 entries |
+| 10 | Assignment rule | `Setup` > `Lead Assignment Rules` | `Territory Routing` active, 5 entries. An inactive `Standard` rule that ships with the org is also listed. Leave it alone. |
 | 11 | Picklists have no default | `Billing_Currency_Code__c` and `Geographic_Territory_Code__c` on a new lead form | Both start blank |
 | 12 | Evidence | `assets/` folder | `schema_builder_relationships.png` present |
 
@@ -758,28 +759,30 @@ For every entry, leave `Do Not Reassign Owner` unticked and leave the email temp
 | `Master-Detail Relationship` option is missing when adding the relationship | The object already contains records | Delete all records on `Territory_Routing_Rule__c`, then add the field |
 | `Roll-Up Summary` option is missing on `Sales_Territory__c` | The `Master-Detail Relationship` from Phase 3 does not exist yet | Complete step 3.2 first |
 | A formula or validation rule reports "Field Sales_Territory__r.Geographic_Territory_Code__c does not exist" | The `Lead` lookup field has a different API name, or `Sales_Territory__c` field S1 was named differently | Compare the API names to `DATA_GLOSSARY.md` and correct the field name |
-| `VR09` blocks every lead, including valid ones | `Included_Country_Codes__c` was entered without the leading and trailing pipe, or with backslashes | Re-enter the value as `\|US\|CA\|` without backslashes, so it reads `|US|CA|` |
+| `VR09` blocks every lead, including valid ones | `Included_Country_Codes__c` was entered without the leading and trailing pipe, or with backslashes | Re-enter the value as `\|US\|CA\|`, but type plain pipe characters and no backslashes in `Salesforce`. The backslashes appear here only so the table renders. |
 | `VR01` to `VR04` never fire on a blank picklist | `Use first value as default value` was ticked, or the field was marked required | Edit the field, untick the default option, and clear the required setting |
 | Saving a lead gives "duplicate value" on `Intake_Source_Payload_ID__c` | An earlier record or a Recycle Bin record already holds that payload ID | Delete the earlier record and empty it from the `Recycle Bin` |
 | `Country` rejects a value on save | `State and Country/Territory Picklists` is enabled and the value is not an exact standard country name, for example `USA` instead of `United States` | Enter the full standard name in `Country` and put the alias in `Intake_Country_Raw__c`, as set out in **Change Request CR-01** |
-| Lead stays with your own user after save | The assignment rule did not run | Use the fallback table in section 9.1 |
+| Lead stays with your own user after save | The assignment rule did not run | Load through the `Data Import Wizard` with the rule chosen in its dropdown, or use the fallback table in section 9.1 |
+| `Employees` shows `Unmapped` in the `Data Import Wizard` | The field's label is `No. of Employees` | Map the header to `No. of Employees` by hand on every run |
+| `£` shows as `Â£` after a load | `Character Code` was not `Unicode (UTF-8)`, or the file was saved from a spreadsheet | Set `Character Code` on every run, and edit `CSV` files in `VS Code` only |
 | Lookup shows no territories | No territory record has `Is_Active__c` checked, or the territory records do not exist | Complete Phase 6.1 and tick `Is Active` |
 
 ---
 
 ## 🔍 Platform Assumptions to Confirm on Screen
 
-The following behaviors are described from general platform knowledge and were **not** verified against a live org while this runbook was written. Confirm each one while following the steps, and report any difference before `docs/VALIDATION_TEST_MATRIX.md` is written.
+The following behaviors were described from general platform knowledge and were **not** verified against a live org when this runbook was first written. Each was then checked on screen during the build and the test run. The last column records what the recorded build showed.
 
-| # | Assumption | Where It Is Confirmed |
-|:--|:---|:---|
-| 1 | A picklist built on a global value set can be restricted | Phases 2.2 and 4.1, fields S3 and L6 |
-| 2 | A `Required` lookup filter is enforced on every save path, including data loaded from a file | Smoke test and test matrix |
-| 3 | `Lead Assignment Rules` can reference a custom picklist field in entry criteria | Phase 8.2 |
-| 4 | `TRUE` is accepted as a formula in a catch-all rule entry | Phase 8.2, entry 5 |
-| 5 | `Lead Assignment Rules` fire for a lead created in `Lightning Experience` | Phase 9.1, unresolved until tested |
-| 6 | A custom `Text` field can be the target of the `External ID` and `Unique` attributes together | Fields S1 and L1 |
-| 7 | The `Schema Builder` screen is available in the org's `Setup` menu | Phase 10.1 |
+| # | Assumption | Where It Is Confirmed | Outcome in the Recorded Build |
+|:--|:---|:---|:---|
+| 1 | A picklist built on a global value set can be restricted | Phases 2.2 and 4.1, fields S3 and L6 | **Confirmed.** Out-of-vocabulary rows were rejected on load (`TS-10a`, `TS-10b`). |
+| 2 | A `Required` lookup filter is enforced on every save path, including data loaded from a file | Smoke test and test matrix | **Confirmed.** Enforced on the edit form (`TS-12a`) and on a file load (`TS-12b`). |
+| 3 | `Lead Assignment Rules` can reference a custom picklist field in entry criteria | Phase 8.2 | **Confirmed.** Leads routed to the right queue by `Geographic_Territory_Code__c` (`TS-14`). |
+| 4 | `TRUE` is accepted as a formula in a catch-all rule entry | Phase 8.2, entry 5 | **Confirmed as accepted.** No valid lead can reach the catch-all, so it cannot be demonstrated. |
+| 5 | `Lead Assignment Rules` fire for a lead created in `Lightning Experience` | Phase 9.1, unresolved until tested | **Confirmed for file loads** that choose the rule in the `Data Import Wizard` (`TS-14`, branch A). Behavior on the standard `New` lead form was not separately recorded. |
+| 6 | A custom `Text` field can be the target of the `External ID` and `Unique` attributes together | Fields S1 and L1 | **Confirmed.** `Unique` enforced on the form and on file loads (`TS-11a`, `TS-11b`). |
+| 7 | The `Schema Builder` screen is available in the org's `Setup` menu | Phase 10.1 | **Confirmed.** Screenshot captured. |
 
 > ⚠️ **[ENVIRONMENT RISK]**: The `Salesforce Developer Edition` signup agreement states that Salesforce may terminate an org that has been inactive for 45 days. Log in regularly and capture every screenshot as soon as the corresponding phase is complete.
 

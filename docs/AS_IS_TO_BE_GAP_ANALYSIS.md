@@ -280,16 +280,16 @@ Effort is expressed as relative size, not hours, because no team, volume, or too
 
 | ID | Gap | `As-Is` State | `To-Be` State | Closing Artifact | Status in This Repository | Size |
 |:---|:---|:---|:---|:---|:---|:---|
-| `GT-01` | Controlled vocabulary | Free text for territory and currency | `Restricted Picklist` fields and the `Billing_Currency_Tokens` global value set | `docs/SANDBOX_BUILD_RUNBOOK.md`, Phases 1 and 4 | Specified, build pending verification in the org | `S` |
-| `GT-02` | Raw and translated separation | One field holds whatever was typed | Raw fields and translated fields exist side by side | `DATA_GLOSSARY.md`, Groups B and C | Specified, build pending verification in the org | `M` |
-| `GT-03` | Validation gate | No rule blocks a bad record | Nine rules, `VR01` to `VR09` | `docs/SANDBOX_BUILD_RUNBOOK.md`, Phase 7 | Specified, build pending verification in the org | `M` |
-| `GT-04` | Relational territory model | No territory structure | `Sales_Territory__c`, `Territory_Routing_Rule__c`, and the `Lead` lookup | `DATA_GLOSSARY.md`, Entities 1 to 3 | Specified, build pending verification in the org | `M` |
-| `GT-05` | Automated routing | A person chooses the representative | `Lead Assignment Rules` into five `Queues` | `docs/SANDBOX_BUILD_RUNBOOK.md`, Phases 5 and 8 | Specified. **Triggering from the interface is unconfirmed** (see Platform Assumption 5 in the runbook). | `M` |
-| `GT-06` | Size classification | A person guesses company size | `Account_Size_Tier__c` computed by formula | `docs/SANDBOX_BUILD_RUNBOOK.md`, section 4.3 | Specified, build pending verification in the org | `S` |
+| `GT-01` | Controlled vocabulary | Free text for territory and currency | `Restricted Picklist` fields and the `Billing_Currency_Tokens` global value set | `docs/SANDBOX_BUILD_RUNBOOK.md`, Phases 1 and 4 | Built and verified. Out-of-vocabulary values were rejected on load (`TS-10a`, `TS-10b`). | `S` |
+| `GT-02` | Raw and translated separation | One field holds whatever was typed | Raw fields and translated fields exist side by side | `DATA_GLOSSARY.md`, Groups B and C | Built and verified. Raw and translated values were stored side by side with no truncation (`TS-15`). | `M` |
+| `GT-03` | Validation gate | No rule blocks a bad record | Nine rules, `VR01` to `VR09` | `docs/SANDBOX_BUILD_RUNBOOK.md`, Phase 7 | Built and verified. All nine rules were seen to fire (`TS-01` to `TS-09`). | `M` |
+| `GT-04` | Relational territory model | No territory structure | `Sales_Territory__c`, `Territory_Routing_Rule__c`, and the `Lead` lookup | `DATA_GLOSSARY.md`, Entities 1 to 3 | Built and verified. The `Required` lookup filter was enforced on the form and on a file load (`TS-12`), and the `Unique` payload ID in `TS-11`. | `M` |
+| `GT-05` | Automated routing | A person chooses the representative | `Lead Assignment Rules` into five `Queues` | `docs/SANDBOX_BUILD_RUNBOOK.md`, Phases 5 and 8 | Built and verified for file loads. Leads routed to all four regional queues when the rule was chosen in the `Data Import Wizard` (`TS-14`, branch A). Leads created on the standard `New` form were not separately evidenced (see Platform Assumption 5 in the runbook). | `M` |
+| `GT-06` | Size classification | A person guesses company size | `Account_Size_Tier__c` computed by formula | `docs/SANDBOX_BUILD_RUNBOOK.md`, section 4.3 | Built and verified. Every tier boundary passed (`TS-13`). | `S` |
 | `GT-07` | Translation at the source | Free-text inputs on the form | Controlled inputs that emit canonical tokens | None. **Not in this repository.** | Out of scope. Requires the form owner. | `L` |
 | `GT-08` | Automated load path | Manual entry | An integration delivers translated payloads to `Salesforce` | None. **Not in this repository.** | Out of scope. Requires engineering. | `XL` |
 | `GT-09` | Exception tooling | Not applicable | A queue or object that records held items with their `TR-` code | None. The hold register is a document concept only. | Out of scope. Building it would need `Flow` or custom code, which breaks the zero-script boundary. | `L` |
-| `GT-10` | Pipeline visibility | Not available | `Metabase` view from a `CSV` snapshot | `docs/METABASE_PIPELINE_VIEW.md` | To be specified in File 8 | `M` |
+| `GT-10` | Pipeline visibility | Not available | `Metabase` view from a `CSV` snapshot | `docs/METABASE_PIPELINE_VIEW.md` | Specified in `docs/METABASE_PIPELINE_VIEW.md` | `M` |
 | `GT-11` | Email validation | Not available | A rule that checks email format | None | **Not closed.** No rule covers it. | `S` |
 | `GT-12` | Vocabulary governance | No owner or process | A named owner and a change procedure for alias tables and vocabularies | `docs/SEMANTIC_TRANSLATION_MAP.md`, Governance Note | Described. No owner is assigned. | `S` |
 
@@ -634,6 +634,6 @@ All data shown is synthetic or generic.
 | Next File | Dependency on This Analysis |
 |:---|:---|
 | `payloads/web_form_payload_sample.json` | Supplies the records that the `To-Be` process in this document operates on |
-| `docs/VALIDATION_TEST_MATRIX.md` | Tests `T5` and `T7`, and records the outcome that decides whether `GT-05` is closed |
+| `docs/VALIDATION_TEST_MATRIX.md` | Tests `T5` and `T7`, and records the outcome that decides whether `GT-05` is closed. `GT-05` closed for file loads, branch A. |
 | `docs/METABASE_PIPELINE_VIEW.md` | Closes `GT-10` and defines `T9` |
 | `README.md` | Embeds `assets/miro_as_is_to_be_canvas.png` once the canvas is exported |

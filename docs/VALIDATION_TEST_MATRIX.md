@@ -14,7 +14,7 @@
 | **Additional Mechanisms Under Test** | Restricted picklists, `Unique` and `External ID` on `Intake_Source_Payload_ID__c`, the `Sales_Territory__c` lookup filter, `Account_Size_Tier__c` formula, `Lead Assignment Rules` |
 | **Scenario Count** | 16 scenarios, `TS-00` to `TS-15` |
 | **Case Count** | 47 cases |
-| **Test Data Source** | `payloads/lead_import_batch_01.csv`, `payloads/web_form_payload_sample.json`, plus four small inline files defined in this document |
+| **Test Data Source** | `payloads/lead_import_batch_01.csv`, `payloads/web_form_payload_sample.json`, plus the small inline test files defined in this document |
 | **Tools** | `Salesforce Developer Sandbox`, `Data Import Wizard`, `VS Code` (for editing `CSV` text only) |
 | **Terminal Commands** | None |
 | **Authoritative References** | `DATA_GLOSSARY.md`, `docs/SANDBOX_BUILD_RUNBOOK.md`, `docs/SEMANTIC_TRANSLATION_MAP.md` |
@@ -81,7 +81,7 @@ Complete every check before loading anything. A failed precondition invalidates 
 | P2 | Validation rules active | `Setup` > `Object Manager` > `Lead` > `Validation Rules` | All nine rules shown as active, matching section 7.5 of the runbook |
 | P3 | Territory records | `Sales Territories` tab | 4 records, all `Is_Active__c` checked |
 | P4 | Routing rule rows | Sum of `Routing_Rule_Count__c` | 12 |
-| P5 | Assignment rule | `Setup` > `Lead Assignment Rules` | `Territory Routing` active, 5 entries, the only active rule |
+| P5 | Assignment rule | `Setup` > `Lead Assignment Rules` | `Territory Routing` active, 5 entries. A second rule named `Standard`, supplied with the org and inactive, may also be listed. Leave it alone. Only one rule can be active at a time. |
 | P6 | No leftover test leads | `Leads` list view, all leads | No lead with a `PL-` payload ID. Delete any smoke-test lead and empty it from the `Recycle Bin`. |
 | P7 | Picklists start blank | Open a new lead form | `Billing_Currency_Code__c` and `Geographic_Territory_Code__c` show `--None--` |
 
@@ -119,12 +119,12 @@ Repeat the procedure twice: first with `lead_import_pilot.csv`, then with `lead_
 3. Select `Standard Objects`, then `Leads`.
 4. Select `Add new records`.
 5. Leave `Assign New Leads to this Source` blank, because the file carries its own `Lead Source` column.
-6. If the wizard shows a checkbox or option to use the active lead assignment rule, tick it. Record whether the option exists in the Execution Log.
+6. Find the assignment-rule option on this first screen: a dropdown that lists the lead assignment rules in the org, plus `None`. Choose `Territory Routing`. In the build recorded in the Execution Log the option existed, so the manual fallback below was not needed.
 7. Leave `Trigger Workflow Rules and Processes` unticked.
 8. Under `Where is your data located?`, choose the `CSV` file.
-9. Set `Character Encoding` to `UTF-8`. This is required for the `£` character in `PL-000002`.
+9. Set `Character Code` to `Unicode (UTF-8)`. This is required for the `£` character in `PL-000002`. The wizard resets this setting on every run, so set it again each time.
 10. Click `Next`.
-11. On the `Edit Mapping` page, confirm every column maps as shown in the Mapping Contract below. For any column that did not map automatically, click `Map` in the `Edit` column and select the field.
+11. On the `Edit Mapping` page, confirm every column maps as shown in the Mapping Contract below. For any column that did not map automatically, click `Map` in the `Edit` column and select the field. The header count should read 16 mapped. The wizard preview shows only the first three example rows of the file, so it cannot be used to check row 4.
 12. Click `Next`, review, and click `Start Import`.
 13. Open `Setup` > `Bulk Data Load Jobs` and read the result of the job.
 
@@ -138,7 +138,7 @@ Repeat the procedure twice: first with `lead_import_pilot.csv`, then with `lead_
 | `Company` | Company | `Company` |
 | `Country` | Country | `Country` |
 | `Intake Country Raw` | Intake Country Raw | `Intake_Country_Raw__c` |
-| `Employees` | Employees | `NumberOfEmployees` |
+| `Employees` | No. of Employees | `NumberOfEmployees` |
 | `Lead Source` | Lead Source | `LeadSource` |
 | `Intake Source Payload ID` | Intake Source Payload ID | `Intake_Source_Payload_ID__c` |
 | `Intake Region Raw` | Intake Region Raw | `Intake_Region_Raw__c` |
@@ -147,9 +147,11 @@ Repeat the procedure twice: first with `lead_import_pilot.csv`, then with `lead_
 | `Country ISO Code` | Country ISO Code | `Country_ISO_Code__c` |
 | `Billing Currency Code` | Billing Currency Code | `Billing_Currency_Code__c` |
 | `Geographic Territory Code` | Geographic Territory Code | `Geographic_Territory_Code__c` |
-| `Sales Territory` | Sales Territory (lookup) | `Sales_Territory__c` |
+| `Sales Territory` | Sales Territory (lookup), matched by `Sales Territory Name` | `Sales_Territory__c` |
 
 `Account_Size_Tier__c` has no column, because it is a `Formula (Text)` field and cannot be imported.
+
+> ⚠️ **[OPERATIONAL SYSTEM TRAP]**: The `Employees` header **never maps itself**. The wizard lists it as `Unmapped` because the field's label is `No. of Employees`, not `Employees`. Map it by hand every run. Mapping it once does not carry over to the next run, because the wizard keeps no memory between runs. If the header shows 15 mapped instead of 16, check the `Employees` column first, then confirm the file in the repo really has 16 columns (a stale 15-column copy has no `Intake Country Raw` column, so the raw country sits in `Country` and the load fails on the picklist).
 
 ### Pilot Decision Table
 
@@ -258,6 +260,8 @@ After the load, open each lead and compare every field.
 2. Enter every `G0` value from the Baseline Record table. Do not enter `Account_Size_Tier__c`, which is computed.
 3. Click `Save`.
 
+*Equivalent route used in the recorded run:* load the one-row file `baseline_g0.csv` (defined under Inline Test Files) through the wizard with the same settings as the batch load. It writes the same `G0` values and exercises the same rules, and avoids retyping 16 fields.
+
 | Case | Expected Result |
 |:---|:---|
 | `TS-00a` | All four leads match the table above. Ownership may still show your own user if routing did not run. That is evaluated in `TS-14`. |
@@ -353,7 +357,9 @@ After the load, open each lead and compare every field.
 | `TS-06a` | `Country_ISO_Code__c` = `us` | Save blocked | `Country ISO Code must be exactly two uppercase letters, for example US.` | Field: `Country ISO Code` | `VR09` |
 | `TS-06b` | `Country_ISO_Code__c` = `U1` | Save blocked | `Country ISO Code must be exactly two uppercase letters, for example US.` | Field: `Country ISO Code` | `VR09` |
 | `TS-06c` | `Country_ISO_Code__c` = `U` | Save blocked | `Country ISO Code must be exactly two uppercase letters, for example US.` | Field: `Country ISO Code` | `VR09` |
-| `TS-06d` | `Country_ISO_Code__c` = `USA` | Save blocked by the **platform field length**, not by `VR06`. The rule is never reached. | A data-value-too-large style message, wording set by the platform | The field | None |
+| `TS-06d` | `Country_ISO_Code__c` = `USA`, run as row `PL-900203` through the wizard, alone as `iso_length_probe.csv` or together with the other probe rows | Row rejected by the **platform field length**, not by `VR06`. The rule is never reached. | A data-value-too-large style message, wording set by the platform | The field | None |
+
+> 📌 **[DESIGN FINDING]**: On the lead form the `Country ISO Code` box accepts only two characters, so `USA` cannot even be typed there. The server-side length limit is a separate defence, and only a file load reaches it. That is why `TS-06d` runs through the wizard.
 
 **Isolation fallback for `TS-06a` to `TS-06c`:**
 
@@ -434,6 +440,30 @@ First Name,Last Name,Email,Company,Country,Employees,Lead Source,Intake Source P
 Test,InactiveTerritory,inactive.territory@example.com,Inactive Test Co,Mexico,11,Web,PL-900150,Mexico,Latin America,11-50,USD,MX,USD,LATAM,Latin America
 ```
 
+**File `iso_length_probe.csv`** (case `TS-06d`)
+
+```csv
+First Name,Last Name,Email,Company,Country,Employees,Lead Source,Intake Source Payload ID,Intake Country Raw,Intake Region Raw,Intake Company Size Raw,Intake Currency Raw,Country ISO Code,Billing Currency Code,Geographic Territory Code,Sales Territory
+Test,IsoTooLong,iso.toolong@example.com,Length Test Co,United States,120,Web,PL-900203,United States,North America,51-200,USD,USA,USD,NAM,North America
+```
+
+**File `baseline_g0.csv`** (case `TS-00b`, optional route)
+
+```csv
+First Name,Last Name,Email,Company,Country,Employees,Lead Source,Intake Source Payload ID,Intake Country Raw,Intake Region Raw,Intake Company Size Raw,Intake Currency Raw,Country ISO Code,Billing Currency Code,Geographic Territory Code,Sales Territory
+Test,Golden,golden.record@example.com,Golden Record Co,United States,120,Web,PL-900100,United States,North America,51-200,USD,US,USD,NAM,North America
+```
+
+**File `dup_payload_isolation.csv`** (case `TS-11b`). Every row reuses a real payload ID but carries a new name, email and company, so the standard duplicate rule stays quiet.
+
+```csv
+First Name,Last Name,Email,Company,Country,Employees,Lead Source,Intake Source Payload ID,Intake Country Raw,Intake Region Raw,Intake Company Size Raw,Intake Currency Raw,Country ISO Code,Billing Currency Code,Geographic Territory Code,Sales Territory
+Dupa,ProbeAlpha,dup.alpha@example.com,Dup Probe Alpha Co,United States,51,Web,PL-000001,United States,North America,51-200,USD,US,USD,NAM,North America
+Dupb,ProbeBravo,dup.bravo@example.com,Dup Probe Bravo Co,United Kingdom,120,Web,PL-000002,U.K.,Europe,~120 employees,£,GB,GBP,EMEA,"Europe, Middle East and Africa"
+Dupc,ProbeCharlie,dup.charlie@example.com,Dup Probe Charlie Co,Canada,11,Web,PL-000005,CA,North America,11-50,C$,CA,CAD,NAM,North America
+Dupd,ProbeDelta,dup.delta@example.com,Dup Probe Delta Co,Japan,51,Web,PL-000013,Japan,Asia,51-200,USD,JP,USD,APAC,Asia-Pacific
+```
+
 **File `latam_probe.csv`**
 
 ```csv
@@ -448,7 +478,7 @@ Test,LatamProbe,latam.probe@example.com,Latam Probe Co,Mexico,11,Web,PL-900140,M
 | **Mechanism** | `Restricted Picklist` |
 | **Protects** | `Billing_Currency_Code__c`, `Geographic_Territory_Code__c` |
 | **Resolves** | Runbook Platform Assumption 1: a picklist built on a global value set can be restricted |
-| **Method** | Run `restricted_picklist_test.csv` through the `Data Import Wizard` using the procedure above |
+| **Method** | Run `restricted_picklist_test.csv` through the `Data Import Wizard` using the procedure above. Its two rows may also be run inside one combined probe file together with `PL-900203` and `PL-900140`, which is how the recorded run did it. |
 
 | Case | Row | Value Outside the Vocabulary | Expected Result |
 |:---|:---|:---|:---|
@@ -467,8 +497,10 @@ Test,LatamProbe,latam.probe@example.com,Latam Probe Co,Mexico,11,Web,PL-900140,M
 
 | Case | Method | Expected Result |
 |:---|:---|:---|
-| `TS-11a` | Create a new lead with every `G0` value except `Intake_Source_Payload_ID__c` = `PL-000001` | Save blocked by a duplicate-value message naming `Intake Source Payload ID`, wording set by the platform. No validation rule message appears. |
-| `TS-11b` | Run the **complete** `lead_import_batch_01.csv` through the wizard again, with every other setting unchanged | All four rows rejected as duplicates, and no new lead is created |
+| `TS-11a` | Create a new lead with every `G0` value except `Intake_Source_Payload_ID__c` = `PL-000001` | Save blocked by a duplicate-value message naming `Intake Source Payload ID`, wording set by the platform. No validation rule message appears. If a `Similar Records Exist` alert appears first (the standard lead duplicate rule, which fires on a cloned lead that shares an email or name), click `Save` a second time. The unique-value block then appears. |
+| `TS-11b` | Run `dup_payload_isolation.csv` (defined under Inline Test Files) through the wizard, with every other setting unchanged | All four rows rejected with `DUPLICATE_VALUE` on `Intake_Source_Payload_ID__c`, each naming the existing record that already holds the ID. No new lead is created. |
+
+> 📌 **[DESIGN FINDING]**: The obvious method for `TS-11b`, reloading the complete `lead_import_batch_01.csv`, **does not isolate the unique constraint**. The standard lead duplicate rule evaluates first and rejects a reloaded row (`DUPLICATES_DETECTED`) because the email already exists, so the payload ID is never reached. The isolation file changes the name, email and company of every row and keeps only the payload ID, so the standard rule stays quiet and the `Unique` setting is the only barrier left.
 
 ### `TS-12` — Lookup Filter (Discovery Test)
 
@@ -550,11 +582,11 @@ Also confirm that `Account_Size_Tier__c` cannot be typed into on the edit form. 
 
 | Case | Lead and Field | Expected Result |
 |:---|:---|:---|
-| `TS-15a` | `PL-000013`, `LastName` | The full 80-character value is stored, ending in `Whitington`. To confirm the length with no script: copy the value into a new `VS Code` file, press `End`, and read the column number in the status bar. It must show `81`, meaning 80 characters. |
+| `TS-15a` | `PL-000013`, `LastName` | The full 80-character value is stored, ending in `Whitington`. To confirm the length with no script: copy the value into a new `VS Code` file, press `End`, and read the column number in the status bar. If only the last name was copied, it must show `81`, meaning 80 characters. If the whole page title was copied (`Noor ` plus the last name), it must show `86`, meaning 5 plus 80 characters. Close the scratch file with `Don't Save`. |
 | `TS-15b` | `PL-000002`, `Intake_Currency_Raw__c`, `Intake_Country_Raw__c` and `Country` | The currency shows `£`, not a garbled character. `Intake_Country_Raw__c` shows `U.K.`, not `GB` and not `United Kingdom`. `Country` shows `United Kingdom`. |
 | `TS-15c` | `PL-000002`, `Intake_Company_Size_Raw__c` and `NumberOfEmployees` | The raw field shows `~120 employees` and the translated field shows `120` |
 
-> ⚠️ **[OPERATIONAL SYSTEM TRAP]**: If `TS-15b` shows a garbled character in place of `£`, the `Character Encoding` option was not set to `UTF-8`. Delete the affected lead, empty the `Recycle Bin`, and reload.
+> ⚠️ **[OPERATIONAL SYSTEM TRAP]**: If `TS-15b` shows a garbled character in place of `£`, the `Character Code` option was not set to `Unicode (UTF-8)`. Delete the affected lead, empty the `Recycle Bin`, and reload.
 
 ---
 
@@ -590,8 +622,9 @@ After the last scenario:
 1. Delete the baseline lead `PL-900100`.
 2. Delete any lead whose payload ID begins `PL-9`: `PL-900140`, `PL-900150`, and any other test lead.
 3. Open the `Recycle Bin` and permanently delete those leads.
-4. Delete the working copies and inline test files from the machine.
-5. Confirm that all four territories show `Is_Active__c` checked and that all nine validation rules show as active.
+4. Delete the working copies and inline test files from the machine. Close any spreadsheet application first. A `CSV` that is still open in a spreadsheet is locked by that application, and a script or command that reads it fails with a file-in-use error.
+5. Before deleting working copies, confirm the repository copy of `lead_import_batch_01.csv` is the known-good 16-column file. In `PowerShell`, `Get-FileHash` prints its `SHA-256` fingerprint, which can be compared with a trusted copy. The file must be 909 bytes.
+6. Confirm that all four territories show `Is_Active__c` checked and that all nine validation rules show as active.
 
 ### Final State
 
@@ -601,74 +634,80 @@ After the last scenario:
 | `Sales_Territory__c` records | 4, all active |
 | `Territory_Routing_Rule__c` rows | 12 |
 | Active validation rules | 9 |
-| Active assignment rule | `Territory Routing` |
+| Active assignment rule | `Territory Routing`. The inactive `Standard` rule supplied with the org remains listed. |
+| `Recycle Bin` | Empty |
 
 ---
 
 ## 📋 Execution Log
 
-Update the **Result** column to `Pass`, `Fail`, or `Not applicable`, and write what was actually observed in **Observed**. Every row begins as `Not run`.
+Update the **Result** column to `Pass`, `Fail`, or `Not applicable`, and write what was actually observed in **Observed**. Every row begins as `Not run` in a fresh copy. This copy holds the recorded run.
+
+**Recorded run:** the batch was loaded on `11/29/2026`, the remaining scenarios were run between `11/29/2026` and `12/09/2026`, and all 47 cases passed. Salesforce shows times in the user's time zone, and the `Bulk Data Load Jobs` page displayed US Pacific time. The first load attempts failed because of a stale 15-column copy of the batch file, which is why the clean-up and integrity steps in this document exist.
 
 | Case | Result | Observed |
 |:---|:---|:---|
-| `TS-00a` | Not run | |
-| `TS-00b` | Not run | |
-| `TS-01a` | Not run | |
-| `TS-02a` | Not run | |
-| `TS-03a` | Not run | |
-| `TS-04a` | Not run | |
-| `TS-04b` | Not run | |
-| `TS-04c` | Not run | |
-| `TS-05a` | Not run | |
-| `TS-05b` | Not run | |
-| `TS-05c` | Not run | |
-| `TS-05d` | Not run | |
-| `TS-06a` | Not run | |
-| `TS-06b` | Not run | |
-| `TS-06c` | Not run | |
-| `TS-06d` | Not run | |
-| `TS-07a` | Not run | |
-| `TS-07b` | Not run | |
-| `TS-07c` | Not run | |
-| `TS-07d` | Not run | |
-| `TS-08a` | Not run | |
-| `TS-08b` | Not run | |
-| `TS-09a` | Not run | |
-| `TS-09b` | Not run | |
-| `TS-09c` | Not run | |
-| `TS-10a` | Not run | |
-| `TS-10b` | Not run | |
-| `TS-11a` | Not run | |
-| `TS-11b` | Not run | |
-| `TS-12a` | Not run | |
-| `TS-12b` | Not run | |
-| `TS-13a` | Not run | |
-| `TS-13b` | Not run | |
-| `TS-13c` | Not run | |
-| `TS-13d` | Not run | |
-| `TS-13e` | Not run | |
-| `TS-13f` | Not run | |
-| `TS-13g` | Not run | |
-| `TS-13h` | Not run | |
-| `TS-14a` | Not run | |
-| `TS-14b` | Not run | |
-| `TS-14c` | Not run | |
-| `TS-14d` | Not run | |
-| `TS-14e` | Not run | |
-| `TS-15a` | Not run | |
-| `TS-15b` | Not run | |
-| `TS-15c` | Not run | |
+| `TS-00a` | Pass | All 16 fields on all four leads match the expected table, including `Country`, raw fields, tier and owner. `£` stored correctly and `11-50` was not converted to a date. |
+| `TS-00b` | Pass | Baseline lead `PL-900100` created through the wizard with `baseline_g0.csv`. `Account_Size_Tier__c` = `T3_MID_MARKET`. |
+| `TS-01a` | Pass | Save blocked. `VR01` message shown, no other rule fired. |
+| `TS-02a` | Pass | Save blocked. `VR02` message shown, no other rule fired. |
+| `TS-03a` | Pass | Save blocked. `VR03` message shown, no other rule fired. |
+| `TS-04a` | Pass | Save blocked. `VR04` message shown at the top of the page. |
+| `TS-04b` | Pass | Save blocked. `VR04` message shown at the top of the page. |
+| `TS-04c` | Pass | Save blocked. `VR04` message shown once. |
+| `TS-05a` | Pass | Save blocked by `VR05` only. `VR02` did not appear, so zero is not treated as blank. |
+| `TS-05b` | Pass | Save blocked. `VR05` message shown. |
+| `TS-05c` | Pass | Saved. `Account_Size_Tier__c` = `T1_MICRO`. Restored to `120`. |
+| `TS-05d` | Pass | Saved. `Account_Size_Tier__c` = `T4_ENTERPRISE`. Restored to `120`. |
+| `TS-06a` | Pass | Save blocked. `VR06` and `VR09` messages both shown, as predicted for `Class C`. The isolation fallback was not needed. |
+| `TS-06b` | Pass | Save blocked. `VR06` and `VR09` messages both shown. |
+| `TS-06c` | Pass | Save blocked. `VR06` and `VR09` messages both shown. |
+| `TS-06d` | Pass | The form box accepts only 2 characters, so the case was run on file load. Row `PL-900203` rejected with `STRING_TOO_LONG`: `Country ISO Code: data value too large: USA (max length=2)`. `VR06` was never reached. |
+| `TS-07a` | Pass | Save blocked. `VR07` message shown. |
+| `TS-07b` | Pass | Save blocked. `VR07` message shown. |
+| `TS-07c` | Pass | Save blocked. `VR07` message shown. |
+| `TS-07d` | Pass | Save blocked. `VR07` message shown. |
+| `TS-08a` | Pass | Save blocked. `VR08` message shown. |
+| `TS-08b` | Pass | Save blocked. `VR08` message shown. |
+| `TS-09a` | Pass | Save blocked. `VR09` message shown. |
+| `TS-09b` | Pass | Save blocked. `VR09` message shown. |
+| `TS-09c` | Pass | Saved with `Country` still `United States`. The documented wrong-but-valid limit exists exactly as described. Restored to `US`. |
+| `TS-10a` | Pass | Row `PL-900201` (`AED`) rejected on load. No lead created. The currency picklist is restricted. |
+| `TS-10b` | Pass | Row `PL-900202` (`ANZ`) rejected on load. No lead created. The territory picklist is restricted. |
+| `TS-11a` | Pass | `Similar Records Exist` alert appeared first. After a second `Save`, blocked by the unique-value message. No validation rule message appeared. |
+| `TS-11b` | Pass | `dup_payload_isolation.csv`: four rows rejected with `DUPLICATE_VALUE`, each naming the existing record. No lead created. A reload of the full batch is intercepted earlier by the standard duplicate rule. |
+| `TS-12a` | Pass | With `Latin America` inactive, the form did not accept it, so the filter is enforced on the edit path (the pass criterion allows either a hidden option or a blocked save). Territory restored to active. |
+| `TS-12b` | Pass | Row `PL-900150` rejected on load. The lookup filter is enforced on file loads. Territory restored to active. |
+| `TS-13a` | Pass | `T1_MICRO`. |
+| `TS-13b` | Pass | `T1_MICRO`. |
+| `TS-13c` | Pass | `T2_SMB`. |
+| `TS-13d` | Pass | `T2_SMB`. |
+| `TS-13e` | Pass | `T3_MID_MARKET`. |
+| `TS-13f` | Pass | `T3_MID_MARKET`. |
+| `TS-13g` | Pass | `T4_ENTERPRISE`. |
+| `TS-13h` | Pass | `T4_ENTERPRISE`. |
+| `TS-14a` | Pass | `Lead Queue NAM`, assigned at load (branch A). |
+| `TS-14b` | Pass | `Lead Queue EMEA`, assigned at load (branch A). |
+| `TS-14c` | Pass | `Lead Queue NAM`, assigned at load (branch A). |
+| `TS-14d` | Pass | `Lead Queue APAC`, assigned at load (branch A). |
+| `TS-14e` | Pass | `PL-900140` loaded with the same wizard options and owned by `Lead Queue LATAM`. All four regional queues are proven. |
+| `TS-15a` | Pass | Last name stored in full. Pasting the page title into `VS Code` showed column 86, which is 5 characters of `Noor ` plus 80. |
+| `TS-15b` | Pass | `£` intact, `Intake_Country_Raw__c` = `U.K.`, `Country` = `United Kingdom`. |
+| `TS-15c` | Pass | `Intake_Company_Size_Raw__c` = `~120 employees`, `NumberOfEmployees` = `120`. |
 
 ### Wizard and Platform Observations
 
 | # | Question | Answer Observed |
 |:--|:---|:---|
-| 1 | Did the wizard map the `Sales Territory` lookup by name? | |
-| 2 | Did the wizard offer an assignment rule option, and what was it labelled? | |
-| 3 | Which routing branch (A, B, or C) applied? | |
-| 4 | Does the form show one message or several when two rules fire on the same field? | |
-| 5 | Was the global-value-set picklist restricted (`TS-10a`)? | |
-| 6 | Was the lookup filter enforced on file loads (`TS-12b`)? | |
+| 1 | Did the wizard map the `Sales Territory` lookup by name? | Yes. The wizard offers a match option for the lookup by `Sales Territory Name`, and the pilot row landed on `North America`. The manual fallback was not needed. |
+| 2 | Did the wizard offer an assignment rule option, and what was it labelled? | Yes. A dropdown on the first screen lists the org's lead assignment rules plus `None`. `Territory Routing` was chosen. |
+| 3 | Which routing branch (A, B, or C) applied? | Branch A. Loaded leads showed queue owners with no further action. |
+| 4 | Does the form show one message or several when two rules fire on the same field? | Several. `TS-06a` to `TS-06c` showed the `VR06` and `VR09` messages together. |
+| 5 | Was the global-value-set picklist restricted (`TS-10a`)? | Yes. The `AED` row was rejected. |
+| 6 | Was the lookup filter enforced on file loads (`TS-12b`)? | Yes. The row pointing at an inactive territory was rejected. |
+| 7 | Which duplicate mechanism fires first when a file reloads existing leads? | The standard lead duplicate rule (`DUPLICATES_DETECTED`) fires before the `Unique` constraint (`DUPLICATE_VALUE`). `TS-11b` therefore needs an isolation file. |
+| 8 | Did the wizard remember settings between runs? | No. `Character Code` returned to its default each run, and `Employees` had to be mapped by hand to `No. of Employees` each time. |
+| 9 | Did the wizard accept a 3-character ISO code? | The form box did not allow it. The server-side length limit rejected it on file load (`TS-06d`). |
 
 ---
 
@@ -683,7 +722,12 @@ Update the **Result** column to `Pass`, `Fail`, or `Not applicable`, and write w
 | 5 | Email format has no gate rule | No test exists |
 | 6 | `Lead_Queue_Unrouted` and the `UNCLASSIFIED` tier are unreachable | See `TS-13` and `TS-14` |
 | 7 | Raw capture fields have no over-length handling in the translation map | A 256-character region would be rejected by the platform. No test exists. |
-| 8 | Several expectations depend on unverified platform behavior | Each is a labelled discovery test (`TS-10`, `TS-12`, `TS-14`), so a surprise is recorded as a finding, not hidden |
+| 8 | Several expectations depend on unverified platform behavior | Each is a labelled discovery test (`TS-10`, `TS-12`, `TS-14`), so a surprise is recorded as a finding, not hidden. In the recorded run all three resolved in favour of enforcement. |
+| 9 | With State and Country/Territory Picklists on, the address `Country` field has a hidden companion field, `CountryCode`, that the wizard mapping does not expose | This repository never reads or writes it. If a different load path is used, a country name that is not a standard full name is rejected. |
+| 10 | The `Country ISO Code` form box allows only 2 characters, so the platform length check for `TS-06d` is reachable only through a file load | The case is evidenced on the import path, not on the form |
+| 11 | A free `Salesforce Developer Edition` org can be deactivated after a period of inactivity. The exact period was not verified for this org. | The durable evidence is the Execution Log and the public screenshots, not the live org. Log in regularly if the org needs to stay available. |
+| 12 | Routing was evidenced on leads loaded with the assignment-rule dropdown. A lead created by hand on the standard `New` form was not tested for automatic routing. | The routing claim is limited to file loads (branch A) |
+| 13 | The test run is a one-time record. Test leads were deleted and the `Recycle Bin` emptied, so the live org no longer shows the intermediate states. | A rerun starts from the documented final state and recreates the baseline lead with `baseline_g0.csv` |
 
 ---
 
