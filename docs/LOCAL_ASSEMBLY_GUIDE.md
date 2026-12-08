@@ -15,8 +15,8 @@
 | **Editor** | `VS Code`, used for viewing and editing text only |
 | **Version Control** | `Git`, installed as a standalone application and not integrated into `VS Code` |
 | **Package Installs** | None. No `pip install` is required anywhere in this repository. |
-| **Files in the Final Repository** | 13 |
-| **Files Delivered as Text** | 10, including this guide |
+| **Files in the Final Repository** | 14 |
+| **Files Delivered as Text** | 11, including this guide and the `LICENSE` |
 | **Files You Produce** | 3 screenshots and exports in `assets/` |
 | **Companion Files** | `README.md`, `docs/VALIDATION_TEST_MATRIX.md`, `docs/METABASE_PIPELINE_VIEW.md` |
 
@@ -84,7 +84,7 @@
 
 ---
 
-## 🗂️ The Final 13-File Repository Index
+## 🗂️ The Final 14-File Repository Index
 
 | # | Path | Type | Origin | Purpose |
 |:--|:---|:---|:---|:---|
@@ -101,14 +101,15 @@
 | 11 | `assets/miro_as_is_to_be_canvas.png` | `PNG` | **You produce** | `Miro` canvas export |
 | 12 | `assets/schema_builder_relationships.png` | `PNG` | **You produce** | `Schema Builder` screenshot |
 | 13 | `assets/metabase_pipeline_view.png` | `PNG` | **You produce** | `Metabase` dashboard screenshot |
+| 14 | `LICENSE` | Text | Delivered after the test run | `MIT` licence. The copyright holder is the public identity `Dgs-analytics`. |
 
 > ⚠️ **[OPERATIONAL SYSTEM TRAP]**: Until files 11 to 13 exist, the three images embedded in `README.md` display as broken images on `GitHub`. Do not make the repository public before they exist.
 
-### Optional Fourteenth File
+### Optional Fifteenth File
 
 | Path | Type | Purpose |
 |:---|:---|:---|
-| `.gitignore` | Text | A safety net that stops working `CSV` files from being committed by accident. It is outside the 13-file count, and it is optional because `docs/VALIDATION_TEST_MATRIX.md` already tells you to keep working files outside the repository. |
+| `.gitignore` | Text | A safety net that stops working `CSV` files from being committed by accident. It is outside the 14-file count, and it is optional because `docs/VALIDATION_TEST_MATRIX.md` already tells you to keep working files outside the repository. |
 
 ---
 
@@ -537,7 +538,7 @@ Expected output: 3 files under `Changes to be committed`, then a log with two li
 
 ### 8.2 Set the Repository Description
 
-In the repository's `About` panel, click the gear icon and paste the description below exactly. It is 183 characters, well inside the 350 limit.
+In the repository's `About` panel, click the gear icon and paste the description below exactly. It is 179 characters, well inside the 350 limit.
 
 ```text
 A Go-To-Market (GTM) data dictionary schema engineered inside an enterprise sandbox layout to automate relational lead classification and eliminate cross-platform data corruption.
@@ -592,7 +593,7 @@ git ls-files | wc -l
 | First `grep` | **One** line, from `docs/VALIDATION_TEST_MATRIX.md`, which mentions the `@` character in a spreadsheet warning. Any other line is an email address that is not `example.com` and must be removed. |
 | Second `grep` | The lines in the files that discuss passwords or tokens in a procedural sense, such as the `GitHub` sign-in note. It must contain **no actual credential**. |
 | `git status` | `nothing to commit, working tree clean` |
-| `git ls-files` count | `13` once all assets are committed. `10` before. |
+| `git ls-files` count | `14` once all assets and the `LICENSE` are committed. `10` before. |
 
 > ⚠️ **[OPERATIONAL SYSTEM TRAP]**: The second `grep` may print lines even though the repository is clean, because several documents use the words `password` and `token` in explanations. Read each line. The audit passes if none contains a real secret.
 
@@ -655,7 +656,7 @@ The repository is complete when all of the following are true.
 
 | # | Criterion |
 |:--|:---|
-| 1 | `git ls-files` prints 13 and `git status` reports a clean working tree |
+| 1 | `git ls-files` prints 14 and `git status` reports a clean working tree |
 | 2 | The three images render on the `GitHub` `README.md` |
 | 3 | The first audit command in section 9.1 returns only the one expected line |
 | 4 | The Execution Log in `docs/VALIDATION_TEST_MATRIX.md` has been completed, or the repository states nowhere that the tests passed |

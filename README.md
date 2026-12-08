@@ -153,6 +153,26 @@ Exact rule names, logic, and error messages are specified in [`docs/SANDBOX_BUIL
 
 ---
 
+## ✅ Validation Outcome
+
+| Item | Result |
+|:---|:---|
+| Test cases defined | 47, in `docs/VALIDATION_TEST_MATRIX.md` |
+| Passed in the recorded run | 47 of 47, run between 29 Nov 2026 and 9 Dec 2026 |
+| Evidence | The Execution Log and the Wizard and Platform Observations table in the same file |
+| Routing | All four regional queues receive leads when the assignment rule is chosen on a file load |
+
+Findings that changed the design of the test or the documentation:
+
+| Finding | Effect |
+|:---|:---|
+| With State and Country/Territory Picklists on, `Country` accepts only standard full names | The raw alias is kept in `Intake_Country_Raw__c` and the clean value goes in `Country` |
+| The standard lead duplicate rule fires before the `Unique` payload ID check | The duplicate-ID test uses a file with new names and emails and reused payload IDs |
+| The `Country ISO Code` form box allows 2 characters, while the server limit is a separate check | The length test is run through a file load |
+| The standard `New` form does not run the assignment rule unless its checkbox is ticked | Routing is documented as opt-in on manual entry |
+
+---
+
 ## 📊 Visual Evidence
 
 | Asset | File | Source Platform |
@@ -175,6 +195,7 @@ Exact rule names, logic, and error messages are specified in [`docs/SANDBOX_BUIL
 salesforce-pipeline-lead-routing/
 │
 ├── README.md                              ← Executive summary (this file)
+├── LICENSE                                ← MIT licence
 ├── DATA_GLOSSARY.md                       ← Field-level data dictionary
 │
 ├── docs/

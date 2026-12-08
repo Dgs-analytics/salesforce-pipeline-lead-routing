@@ -492,7 +492,7 @@ ISBLANK(Country_ISO_Code__c)
 |:---|:---|
 | **Description** | `Blocks a save when the employee count is blank.` |
 | **Error Message** | `Employees is required. Convert the declared company-size band to a number before saving.` |
-| **Error Location** | `Field`: `Employees` |
+| **Error Location** | `Field`: `No. of Employees` |
 
 ```text
 ISBLANK(NumberOfEmployees)
@@ -533,7 +533,7 @@ OR(
 |:---|:---|
 | **Description** | `Blocks an employee count below 1 or above 999,999.` |
 | **Error Message** | `Employees must be between 1 and 999,999.` |
-| **Error Location** | `Field`: `Employees` |
+| **Error Location** | `Field`: `No. of Employees` |
 
 ```text
 AND(
@@ -685,7 +685,8 @@ For every entry, leave `Do Not Reassign Owner` unticked and leave the email temp
 | `Geographic_Territory_Code__c` | `NAM` |
 | `Sales_Territory__c` | `North America` |
 
-3. Click `Save`.
+3. Scroll to the bottom of the form and tick the checkbox `Assign using active assignment rule`. It is on the form by default and is **unticked** until you tick it.
+4. Click `Save`.
 
 | Expected Result | How to Check |
 |:---|:---|
@@ -693,13 +694,13 @@ For every entry, leave `Do Not Reassign Owner` unticked and leave the email temp
 | `Account_Size_Tier__c` shows `T3_MID_MARKET` | Open the saved record and read the field |
 | `OwnerId` shows `Lead Queue NAM` | Read the `Lead Owner` field on the saved record |
 
-> ⚠️ **[OPERATIONAL SYSTEM TRAP]**: Whether the `Lead Assignment Rules` entry fires automatically on a record created through the `Lightning Experience` interface is the least certain behavior in this runbook. If `Lead Owner` still shows your own name, the record saved correctly but the assignment rule did not run. Try the options in the fallback table below, then report the result so the downstream test matrix can be written around what actually happens.
+> ⚠️ **[OPERATIONAL SYSTEM TRAP]**: The rule does **not** run on its own when a lead is created on the `New` form. In the recorded build, a lead saved with the checkbox unticked stayed with its creator (`Lead Owner` showed the creator's name), and a lead saved with the checkbox ticked went to `Lead Queue NAM`. The checkbox is not remembered between saves. A lead whose `Lead Owner` still shows your own name saved correctly, but the assignment rule did not run. Use the table below.
 
 | Fallback Order | Action |
 |:---|:---|
-| 0 | Preferred route in the recorded build: load the lead through the `Data Import Wizard` and choose the `Territory Routing` rule in the assignment-rule dropdown on its first screen. `docs/VALIDATION_TEST_MATRIX.md` documents this as routing branch A, and it routed every lead correctly. |
-| 1 | Open `Setup` > `Object Manager` > `Lead` > `Page Layouts` > `Lead Layout`. In the fields palette, look for a field named `Assign using active assignment rule`. If it is present, drag it onto the layout, save, then edit the smoke-test lead, tick it, and save again. |
-| 2 | If the field is not in the palette, note that fact. Do not invent a workaround. Report it so the routing evidence can be produced through a different load path. |
+| 0 | Tick `Assign using active assignment rule` on the form and save. If the lead is already saved, edit it, tick the box, and save again. This worked in the recorded build. |
+| 1 | Load the lead through the `Data Import Wizard` and choose the `Territory Routing` rule in the assignment-rule dropdown on its first screen. `docs/VALIDATION_TEST_MATRIX.md` documents this as routing branch A, and it routed every loaded lead correctly. |
+| 2 | If the checkbox is not on the form, open `Setup` > `Object Manager` > `Lead` > `Page Layouts` > `Lead Layout`, look for a field named `Assign using active assignment rule` in the fields palette, and drag it onto the layout. If it is not in the palette either, note that fact and use route 1. Do not invent a workaround. |
 
 ### 9.2 Deliberate Failure
 
@@ -763,7 +764,7 @@ For every entry, leave `Do Not Reassign Owner` unticked and leave the email temp
 | `VR01` to `VR04` never fire on a blank picklist | `Use first value as default value` was ticked, or the field was marked required | Edit the field, untick the default option, and clear the required setting |
 | Saving a lead gives "duplicate value" on `Intake_Source_Payload_ID__c` | An earlier record or a Recycle Bin record already holds that payload ID | Delete the earlier record and empty it from the `Recycle Bin` |
 | `Country` rejects a value on save | `State and Country/Territory Picklists` is enabled and the value is not an exact standard country name, for example `USA` instead of `United States` | Enter the full standard name in `Country` and put the alias in `Intake_Country_Raw__c`, as set out in **Change Request CR-01** |
-| Lead stays with your own user after save | The assignment rule did not run | Load through the `Data Import Wizard` with the rule chosen in its dropdown, or use the fallback table in section 9.1 |
+| Lead stays with your own user after save | The assignment rule did not run, because the `Assign using active assignment rule` checkbox was unticked | Tick the checkbox and save again, load through the `Data Import Wizard` with the rule chosen in its dropdown, or use the fallback table in section 9.1 |
 | `Employees` shows `Unmapped` in the `Data Import Wizard` | The field's label is `No. of Employees` | Map the header to `No. of Employees` by hand on every run |
 | `£` shows as `Â£` after a load | `Character Code` was not `Unicode (UTF-8)`, or the file was saved from a spreadsheet | Set `Character Code` on every run, and edit `CSV` files in `VS Code` only |
 | Lookup shows no territories | No territory record has `Is_Active__c` checked, or the territory records do not exist | Complete Phase 6.1 and tick `Is Active` |
@@ -780,7 +781,7 @@ The following behaviors were described from general platform knowledge and were 
 | 2 | A `Required` lookup filter is enforced on every save path, including data loaded from a file | Smoke test and test matrix | **Confirmed.** Enforced on the edit form (`TS-12a`) and on a file load (`TS-12b`). |
 | 3 | `Lead Assignment Rules` can reference a custom picklist field in entry criteria | Phase 8.2 | **Confirmed.** Leads routed to the right queue by `Geographic_Territory_Code__c` (`TS-14`). |
 | 4 | `TRUE` is accepted as a formula in a catch-all rule entry | Phase 8.2, entry 5 | **Confirmed as accepted.** No valid lead can reach the catch-all, so it cannot be demonstrated. |
-| 5 | `Lead Assignment Rules` fire for a lead created in `Lightning Experience` | Phase 9.1, unresolved until tested | **Confirmed for file loads** that choose the rule in the `Data Import Wizard` (`TS-14`, branch A). Behavior on the standard `New` lead form was not separately recorded. |
+| 5 | `Lead Assignment Rules` fire for a lead created in `Lightning Experience` | Phase 9.1, unresolved until tested | **Partly false, now resolved.** The rule does not run by default on the `New` form: with `Assign using active assignment rule` unticked the lead stayed with its creator. Ticked, the lead went to `Lead Queue NAM`. File loads route when the rule is chosen in the `Data Import Wizard` dropdown (`TS-14`, branch A). |
 | 6 | A custom `Text` field can be the target of the `External ID` and `Unique` attributes together | Fields S1 and L1 | **Confirmed.** `Unique` enforced on the form and on file loads (`TS-11a`, `TS-11b`). |
 | 7 | The `Schema Builder` screen is available in the org's `Setup` menu | Phase 10.1 | **Confirmed.** Screenshot captured. |
 

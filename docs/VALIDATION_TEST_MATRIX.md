@@ -708,6 +708,10 @@ Update the **Result** column to `Pass`, `Fail`, or `Not applicable`, and write w
 | 7 | Which duplicate mechanism fires first when a file reloads existing leads? | The standard lead duplicate rule (`DUPLICATES_DETECTED`) fires before the `Unique` constraint (`DUPLICATE_VALUE`). `TS-11b` therefore needs an isolation file. |
 | 8 | Did the wizard remember settings between runs? | No. `Character Code` returned to its default each run, and `Employees` had to be mapped by hand to `No. of Employees` each time. |
 | 9 | Did the wizard accept a 3-character ISO code? | The form box did not allow it. The server-side length limit rejected it on file load (`TS-06d`). |
+| 10 | Does the standard `New` lead form route a lead by itself? | No. A lead created with `Assign using active assignment rule` left unticked (`PL-900300`) stayed with its creator. The checkbox is on the form and unticked by default. |
+| 11 | Does the `New` form route a lead when the checkbox is ticked? | Yes. `PL-900301`, created by cloning with the checkbox ticked, was owned by `Lead Queue NAM`. |
+
+Rows 10 and 11 come from an exploratory check made on `12/09/2026`, after the 47 cases, and are not counted among them. Both test leads were deleted afterwards.
 
 ---
 
@@ -726,7 +730,7 @@ Update the **Result** column to `Pass`, `Fail`, or `Not applicable`, and write w
 | 9 | With State and Country/Territory Picklists on, the address `Country` field has a hidden companion field, `CountryCode`, that the wizard mapping does not expose | This repository never reads or writes it. If a different load path is used, a country name that is not a standard full name is rejected. |
 | 10 | The `Country ISO Code` form box allows only 2 characters, so the platform length check for `TS-06d` is reachable only through a file load | The case is evidenced on the import path, not on the form |
 | 11 | A free `Salesforce Developer Edition` org can be deactivated after a period of inactivity. The exact period was not verified for this org. | The durable evidence is the Execution Log and the public screenshots, not the live org. Log in regularly if the org needs to stay available. |
-| 12 | Routing was evidenced on leads loaded with the assignment-rule dropdown. A lead created by hand on the standard `New` form was not tested for automatic routing. | The routing claim is limited to file loads (branch A) |
+| 12 | Routing is opt-in on manual entry. A lead typed into the standard `New` form is routed only if `Assign using active assignment rule` is ticked. The box is unticked by default, and no validation rule can enforce it. | Documented as a gap. Closing it needs automation outside the zero-script boundary, or an upstream path that always invokes the rule, such as the wizard dropdown used in this run. |
 | 13 | The test run is a one-time record. Test leads were deleted and the `Recycle Bin` emptied, so the live org no longer shows the intermediate states. | A rerun starts from the documented final state and recreates the baseline lead with `baseline_g0.csv` |
 
 ---
