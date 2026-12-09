@@ -42,7 +42,7 @@ A fast-growing B2B SaaS startup is losing deals because raw marketing sign-ups a
 | Layer | Tool | Role in This Repository | Primary Artifact |
 |:---|:---|:---|:---|
 | Build Environment | `Salesforce Developer Sandbox` | Hosts the custom schema, validation rules, and assignment logic | `docs/SANDBOX_BUILD_RUNBOOK.md` |
-| Process Mapping | `Miro` | Draws the `As-Is` and `To-Be` process lanes | `docs/AS_IS_TO_BE_GAP_ANALYSIS.md` |
+| Process Mapping | `SVG` swimlane drawing | Draws the `As-Is` and `To-Be` process lanes. The specification is written in `Miro` terms so it can be rebuilt in `Miro`. | `docs/AS_IS_TO_BE_GAP_ANALYSIS.md` |
 | Intake Format | `JSON` | Represents the raw web-form payload that the system must absorb | `payloads/web_form_payload_sample.json` |
 | Reporting Layer | `Metabase` | Displays pipeline movement from a `CSV` snapshot of the `Lead` object | `docs/METABASE_PIPELINE_VIEW.md` |
 | Documentation Layer | `Markdown` | Carries the data dictionary, runbook, and gap analysis | `DATA_GLOSSARY.md` |
@@ -134,9 +134,9 @@ Full field-level specifications (API names, data types, lengths, derivation logi
 |:---|:---|
 | **What it proves** | A broken manual process can be mapped, redesigned, and costed in the gap between current and target state |
 | **Input** | The manual copy-paste routing workflow described in the scenario premise |
-| **Output** | A multi-lane `Miro` canvas showing the `As-Is` flow beside the `To-Be` validation and routing sequence, plus a written gap table |
+| **Output** | A multi-lane swimlane canvas showing the `As-Is` flow beside the `To-Be` validation and routing sequence, plus a written gap table. The canvas is a vector drawing, made to a specification written so it can be rebuilt in `Miro`. |
 | **Evidence file** | [`docs/AS_IS_TO_BE_GAP_ANALYSIS.md`](docs/AS_IS_TO_BE_GAP_ANALYSIS.md) |
-| **Visual artifact** | `assets/miro_as_is_to_be_canvas.png` |
+| **Visual artifact** | `assets/as_is_canvas.png` and `assets/to_be_canvas.png` |
 
 ---
 
@@ -177,11 +177,14 @@ Findings that changed the design of the test or the documentation:
 
 | Asset | File | Source Platform |
 |:---|:---|:---|
-| `As-Is` / `To-Be` process canvas | `assets/miro_as_is_to_be_canvas.png` | `Miro` |
+| `As-Is` process canvas | `assets/as_is_canvas.png` | Vector drawing (`SVG` rendered to `PNG`) |
+| `To-Be` process canvas | `assets/to_be_canvas.png` | Vector drawing (`SVG` rendered to `PNG`) |
 | Object relationship diagram | `assets/schema_builder_relationships.png` | `Schema Builder` in the `Salesforce Developer Sandbox` |
 | Pipeline movement view | `assets/metabase_pipeline_view.png` | `Metabase` |
 
-![As-Is to To-Be process canvas](assets/miro_as_is_to_be_canvas.png)
+![As-Is process canvas](assets/as_is_canvas.png)
+
+![To-Be process canvas](assets/to_be_canvas.png)
 
 ![Object relationship diagram](assets/schema_builder_relationships.png)
 
@@ -211,7 +214,8 @@ salesforce-pipeline-lead-routing/
 │   └── lead_import_batch_01.csv           ← Translated records ready for the Data Import Wizard
 │
 └── assets/
-    ├── miro_as_is_to_be_canvas.png
+    ├── as_is_canvas.png
+    ├── to_be_canvas.png
     ├── schema_builder_relationships.png
     └── metabase_pipeline_view.png
 ```

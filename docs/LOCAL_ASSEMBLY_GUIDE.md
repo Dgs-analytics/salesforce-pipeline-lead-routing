@@ -15,9 +15,9 @@
 | **Editor** | `VS Code`, used for viewing and editing text only |
 | **Version Control** | `Git`, installed as a standalone application and not integrated into `VS Code` |
 | **Package Installs** | None. No `pip install` is required anywhere in this repository. |
-| **Files in the Final Repository** | 14 |
+| **Files in the Final Repository** | 15 |
 | **Files Delivered as Text** | 11, including this guide and the `LICENSE` |
-| **Files You Produce** | 3 screenshots and exports in `assets/` |
+| **Files You Produce** | 4 images in `assets/`, two of which (the process canvas) are delivered as finished images |
 | **Companion Files** | `README.md`, `docs/VALIDATION_TEST_MATRIX.md`, `docs/METABASE_PIPELINE_VIEW.md` |
 
 ### Conventions in This Guide
@@ -68,7 +68,7 @@
                               │
                               ▼
 ┌──────────────────────────────────────────────────────────────┐
-│  SECTION 7 — ADD THE THREE ASSETS (AFTER YOU PRODUCE THEM)   │
+│  SECTION 7 — ADD THE FOUR ASSETS (AFTER YOU PRODUCE THEM)    │
 └──────────────────────────────────────────────────────────────┘
                               │
                               ▼
@@ -84,7 +84,7 @@
 
 ---
 
-## 🗂️ The Final 14-File Repository Index
+## 🗂️ The Final 15-File Repository Index
 
 | # | Path | Type | Origin | Purpose |
 |:--|:---|:---|:---|:---|
@@ -92,24 +92,25 @@
 | 2 | `DATA_GLOSSARY.md` | `Markdown` | Delivered, File 2 | Field-level data dictionary |
 | 3 | `docs/SANDBOX_BUILD_RUNBOOK.md` | `Markdown` | Delivered, File 3 | Build steps in the `Salesforce Developer Edition` org |
 | 4 | `docs/SEMANTIC_TRANSLATION_MAP.md` | `Markdown` | Delivered, File 4 | Skill 1 evidence |
-| 5 | `docs/AS_IS_TO_BE_GAP_ANALYSIS.md` | `Markdown` | Delivered, File 5 | Skill 2 evidence and `Miro` canvas specification |
+| 5 | `docs/AS_IS_TO_BE_GAP_ANALYSIS.md` | `Markdown` | Delivered, File 5 | Skill 2 evidence and canvas specification written in `Miro` terms |
 | 6 | `payloads/web_form_payload_sample.json` | `JSON` | Delivered, File 6 | Raw synthetic payloads and expected outcomes |
 | 7 | `payloads/lead_import_batch_01.csv` | `CSV` | Delivered, File 6b | Translated records for the `Data Import Wizard` |
 | 8 | `docs/VALIDATION_TEST_MATRIX.md` | `Markdown` | Delivered, File 7 | 47 test cases and the load procedure |
 | 9 | `docs/METABASE_PIPELINE_VIEW.md` | `Markdown` | Delivered, File 8 | Reporting layer specification |
 | 10 | `docs/LOCAL_ASSEMBLY_GUIDE.md` | `Markdown` | Delivered, File 9 (this file) | Local assembly and publication |
-| 11 | `assets/miro_as_is_to_be_canvas.png` | `PNG` | **You produce** | `Miro` canvas export |
-| 12 | `assets/schema_builder_relationships.png` | `PNG` | **You produce** | `Schema Builder` screenshot |
-| 13 | `assets/metabase_pipeline_view.png` | `PNG` | **You produce** | `Metabase` dashboard screenshot |
-| 14 | `LICENSE` | Text | Delivered after the test run | `MIT` licence. The copyright holder is the public identity `Dgs-analytics`. |
+| 11 | `assets/as_is_canvas.png` | `PNG` | **You add** | `As-Is` process canvas, delivered as a finished image drawn from an `SVG` |
+| 12 | `assets/to_be_canvas.png` | `PNG` | **You add** | `To-Be` process canvas, delivered as a finished image drawn from an `SVG` |
+| 13 | `assets/schema_builder_relationships.png` | `PNG` | **You produce** | `Schema Builder` screenshot |
+| 14 | `assets/metabase_pipeline_view.png` | `PNG` | **You produce** | `Metabase` dashboard screenshot |
+| 15 | `LICENSE` | Text | Delivered after the test run | `MIT` licence. The copyright holder is the public identity `Dgs-analytics`. |
 
-> ⚠️ **[OPERATIONAL SYSTEM TRAP]**: Until files 11 to 13 exist, the three images embedded in `README.md` display as broken images on `GitHub`. Do not make the repository public before they exist.
+> ⚠️ **[OPERATIONAL SYSTEM TRAP]**: Until files 11 to 14 exist, the four images embedded in `README.md` display as broken images on `GitHub`. Do not make the repository public before they exist.
 
-### Optional Fifteenth File
+### Optional Sixteenth File
 
 | Path | Type | Purpose |
 |:---|:---|:---|
-| `.gitignore` | Text | A safety net that stops working `CSV` files from being committed by accident. It is outside the 14-file count, and it is optional because `docs/VALIDATION_TEST_MATRIX.md` already tells you to keep working files outside the repository. |
+| `.gitignore` | Text | A safety net that stops working `CSV` files from being committed by accident. It is outside the 15-file count, and it is optional because `docs/VALIDATION_TEST_MATRIX.md` already tells you to keep working files outside the repository. |
 
 ---
 
@@ -136,9 +137,10 @@ salesforce-pipeline-lead-routing/
 │   └── web_form_payload_sample.json
 │
 └── assets/
+    ├── as_is_canvas.png
     ├── metabase_pipeline_view.png
-    ├── miro_as_is_to_be_canvas.png
-    └── schema_builder_relationships.png
+    ├── schema_builder_relationships.png
+    └── to_be_canvas.png
 ```
 
 The explorer lists entries alphabetically within each folder, so the order on screen may differ slightly from the tree above. The set of entries must match exactly.
@@ -283,7 +285,7 @@ find . -type f | sort
 find . -type f | wc -l
 ```
 
-Expected result before the three assets exist: **10** lines from the first command, and the number `10` from the second.
+Expected result before the four assets exist: **10** lines from the first command, and the number `10` from the second.
 
 | Expected Entry |
 |:---|
@@ -461,19 +463,20 @@ Expected output: `git log --oneline` prints one line, and `git show --stat HEAD`
 
 ---
 
-## 7️⃣ Section 7 — Add the Three Assets
+## 7️⃣ Section 7 — Add the Four Assets
 
-Do this after you have produced the three images, following `docs/AS_IS_TO_BE_GAP_ANALYSIS.md`, `docs/SANDBOX_BUILD_RUNBOOK.md`, and `docs/METABASE_PIPELINE_VIEW.md`.
+Do this after you have produced the four images, following `docs/AS_IS_TO_BE_GAP_ANALYSIS.md`, `docs/SANDBOX_BUILD_RUNBOOK.md`, and `docs/METABASE_PIPELINE_VIEW.md`.
 
 ### 7.1 Required Names
 
 | Image | Exact File Name | Produced By |
 |:---|:---|:---|
-| `Miro` canvas | `miro_as_is_to_be_canvas.png` | `docs/AS_IS_TO_BE_GAP_ANALYSIS.md`, section 14 of the canvas specification |
+| `As-Is` process canvas | `as_is_canvas.png` | `docs/AS_IS_TO_BE_GAP_ANALYSIS.md`, section 14 of the canvas specification |
+| `To-Be` process canvas | `to_be_canvas.png` | `docs/AS_IS_TO_BE_GAP_ANALYSIS.md`, section 14 of the canvas specification |
 | `Schema Builder` | `schema_builder_relationships.png` | `docs/SANDBOX_BUILD_RUNBOOK.md`, section 10.1 |
 | `Metabase` dashboard | `metabase_pipeline_view.png` | `docs/METABASE_PIPELINE_VIEW.md`, section 7.2 |
 
-> ⚠️ **[OPERATIONAL SYSTEM TRAP]**: **File names are case-sensitive on `GitHub` even though `Windows` ignores case.** An image named `Miro_As_Is_To_Be_Canvas.png` displays correctly in a local preview and appears broken on `GitHub`. Use the lowercase names exactly as shown.
+> ⚠️ **[OPERATIONAL SYSTEM TRAP]**: **File names are case-sensitive on `GitHub` even though `Windows` ignores case.** An image named `As_Is_To_Be_Canvas.png` displays correctly in a local preview and appears broken on `GitHub`. Use the lowercase names exactly as shown.
 
 ### 7.2 Copy and Check
 
@@ -483,14 +486,15 @@ Replace the source path if your screenshots are saved elsewhere than `Downloads`
 
 ```bash
 cd ~/Documents/portfolio-repos/salesforce-pipeline-lead-routing
-cp ~/Downloads/miro_as_is_to_be_canvas.png assets/
+cp ~/Downloads/as_is_canvas.png assets/
+cp ~/Downloads/to_be_canvas.png assets/
 cp ~/Downloads/schema_builder_relationships.png assets/
 cp ~/Downloads/metabase_pipeline_view.png assets/
 ls assets
 grep -o "assets/[A-Za-z_.]*png" README.md | sort -u
 ```
 
-Expected output: `ls assets` prints the three file names. The `grep` command prints the same three names, each preceded by `assets/`. The two lists must match character for character.
+Expected output: `ls assets` prints the four file names. The `grep` command prints the same four names, each preceded by `assets/`. The two lists must match character for character.
 
 ### 7.3 Redact Before Committing
 
@@ -499,7 +503,7 @@ Open each image in `VS Code` or an image viewer and check for personal informati
 | Image | Likely Leak | Action |
 |:---|:---|:---|
 | `schema_builder_relationships.png` | The `Salesforce` username, your email, or the org domain in the browser address bar or header | Crop or blur |
-| `miro_as_is_to_be_canvas.png` | The account name or avatar in the board header | Crop to the frames, or blur |
+| `as_is_canvas.png` and `to_be_canvas.png` | Nothing personal is expected, because the images are drawings with no account header | Open each once and confirm no personal name appears |
 | `metabase_pipeline_view.png` | The email address or instance name in the header | Crop or blur |
 
 ### 7.4 Commit the Assets
@@ -513,7 +517,7 @@ git commit -m "Add evidence screenshots"
 git log --oneline
 ```
 
-Expected output: 3 files under `Changes to be committed`, then a log with two lines.
+Expected output: 4 files under `Changes to be committed`, then a log with two lines.
 
 ---
 
@@ -544,7 +548,7 @@ In the repository's `About` panel, click the gear icon and paste the description
 A Go-To-Market (GTM) data dictionary schema engineered inside an enterprise sandbox layout to automate relational lead classification and eliminate cross-platform data corruption.
 ```
 
-Optionally add these topics: `salesforce`, `revops`, `lead-routing`, `data-dictionary`, `data-governance`, `metabase`, `miro`.
+Optionally add these topics: `salesforce`, `revops`, `lead-routing`, `data-dictionary`, `data-governance`, `metabase`, `process-mapping`.
 
 ### 8.3 Connect and Push
 
@@ -593,7 +597,7 @@ git ls-files | wc -l
 | First `grep` | **One** line, from `docs/VALIDATION_TEST_MATRIX.md`, which mentions the `@` character in a spreadsheet warning. Any other line is an email address that is not `example.com` and must be removed. |
 | Second `grep` | The lines in the files that discuss passwords or tokens in a procedural sense, such as the `GitHub` sign-in note. It must contain **no actual credential**. |
 | `git status` | `nothing to commit, working tree clean` |
-| `git ls-files` count | `14` once all assets and the `LICENSE` are committed. `10` before. |
+| `git ls-files` count | `15` once all assets and the `LICENSE` are committed. `10` before. |
 
 > ⚠️ **[OPERATIONAL SYSTEM TRAP]**: The second `grep` may print lines even though the repository is clean, because several documents use the words `password` and `token` in explanations. Read each line. The audit passes if none contains a real secret.
 
@@ -603,7 +607,7 @@ git ls-files | wc -l
 |:--|:---|:---|
 | 1 | Synthetic data only | Every email ends in `example.com`, and every name and company is invented |
 | 2 | No personal details | No home address, phone number, employer name, or personal email appears in any file or image |
-| 3 | Images display | On the `GitHub` page for `README.md`, all three images render, and no broken-image icon appears |
+| 3 | Images display | On the `GitHub` page for `README.md`, all four images render, and no broken-image icon appears |
 | 4 | Links work | Every link in `README.md` opens the right file on `GitHub` |
 | 5 | Tables render | Tables in each file show borders and aligned columns on `GitHub` |
 | 6 | `JSON` renders | `payloads/web_form_payload_sample.json` displays with `GitHub`'s formatting and no error |
@@ -646,7 +650,7 @@ When every check passes:
 | 3 | `code .` depends on `VS Code` being on the command path | The manual fallback is given |
 | 4 | The audit searches for obvious personal strings in text files only | It cannot inspect the contents of images. Section 7.3 covers images manually. |
 | 5 | The version check relies on marker text | A hand-edited file could pass or fail it for the wrong reason |
-| 6 | Content of the three assets is not checked by this guide | Their correctness is checked in the documents that produce them |
+| 6 | Content of the four assets is not checked by this guide | Their correctness is checked in the documents that produce them |
 
 ---
 
@@ -656,8 +660,8 @@ The repository is complete when all of the following are true.
 
 | # | Criterion |
 |:--|:---|
-| 1 | `git ls-files` prints 14 and `git status` reports a clean working tree |
-| 2 | The three images render on the `GitHub` `README.md` |
+| 1 | `git ls-files` prints 15 and `git status` reports a clean working tree |
+| 2 | The four images render on the `GitHub` `README.md` |
 | 3 | The first audit command in section 9.1 returns only the one expected line |
 | 4 | The Execution Log in `docs/VALIDATION_TEST_MATRIX.md` has been completed, or the repository states nowhere that the tests passed |
 | 5 | The repository is set to `Public` |

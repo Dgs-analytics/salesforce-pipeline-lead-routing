@@ -1,6 +1,6 @@
 # 📋 `AS_IS_TO_BE_GAP_ANALYSIS.md`
 
-**Skill evidence file: "As-Is" / "To-Be" Gap Analysis.** This document maps the manual lead-routing process as it is modelled in the scenario (`As-Is`), designs the target process that this repository specifies (`To-Be`), and itemizes the technical, process, resource, and time gaps between them. It also contains the complete specification for the multi-lane `Miro` canvas that visualizes both states.
+**Skill evidence file: "As-Is" / "To-Be" Gap Analysis.** This document maps the manual lead-routing process as it is modelled in the scenario (`As-Is`), designs the target process that this repository specifies (`To-Be`), and itemizes the technical, process, resource, and time gaps between them. It also contains the complete specification, written in `Miro` terms, for the multi-lane canvas that visualizes both states.
 
 > 📋 **[EXECUTIVE MEMO]**: *The `As-Is` state in this document is a modelled process built from the scenario premise in `README.md`. It is not an observed workflow, and no figure in this file is a measurement from a real employer. Quantities are arithmetic on the stated premise, with every assumption exposed.*
 
@@ -12,14 +12,14 @@
 |:---|:---|
 | **Skill Demonstrated** | **"As-Is" / "To-Be" Gap Analysis** (Skill) |
 | **Analysis Classification** | Prescriptive |
-| **Tools Used** | `Miro` for the swimlane canvas, `Markdown` for the written analysis |
+| **Tools Used** | `Markdown` for the written analysis, and a vector drawing (`SVG` rendered to `PNG`) for the swimlane canvas. The canvas specification is written in `Miro` terms so it can be rebuilt in `Miro`. |
 | **Process Under Analysis** | Inbound web-form sign-up to regional ownership of the lead |
 | **Process Start** | A prospect submits the web form |
 | **Process End** | A regional sales representative owns a classified lead |
 | **Out of Scope** | Sales follow-up, conversion, forecasting, and anything after the lead is owned |
 | **Authoritative Field Names** | `DATA_GLOSSARY.md` |
 | **Companion Files** | `docs/SEMANTIC_TRANSLATION_MAP.md`, `docs/SANDBOX_BUILD_RUNBOOK.md`, `docs/VALIDATION_TEST_MATRIX.md`, `docs/METABASE_PIPELINE_VIEW.md` |
-| **Canvas Output** | `assets/miro_as_is_to_be_canvas.png` |
+| **Canvas Output** | `assets/as_is_canvas.png` and `assets/to_be_canvas.png` |
 
 ---
 
@@ -389,11 +389,11 @@ Cells show hours per week of residual human effort. The `As-Is` figure to compar
 
 ---
 
-## 🎨 `Miro` Canvas Specification
+## 🎨 Canvas Specification (Written in `Miro` Terms)
 
-*Purpose: a complete build specification, so the canvas can be drawn without design decisions. The finished canvas is exported to `assets/miro_as_is_to_be_canvas.png` and embedded in `README.md`.*
+*Purpose: a complete specification, so the canvas can be drawn without design decisions. It is written in `Miro` terms (boards, frames, sticky notes) so that it can be rebuilt in `Miro`. The delivered canvas, `assets/as_is_canvas.png` (Frame 1) and `assets/to_be_canvas.png` (Frame 2), was not built in `Miro`. It is a vector drawing (`SVG` rendered to `PNG`) that follows this specification's structure, labels, colours, and tags, and it is embedded in `README.md`. Where a pixel value below differs from the drawing, for example the size of a node or a sticky note, the drawing is what was delivered. In the delivered images, the Frame 3 legend and note are repeated beneath each frame so that each image stands alone.*
 
-> ⚠️ **[OPERATIONAL SYSTEM TRAP]**: The limits of the free `Miro` plan, such as the number of editable boards, were not verified while this specification was written. Check the plan's board limit before creating the board, and build everything on **one** board.
+> ⚠️ **[OPERATIONAL SYSTEM TRAP]**: This specification has not been executed in `Miro`, and the limits of the free `Miro` plan, such as the number of editable boards, were not verified. Anyone rebuilding the canvas in `Miro` should check the plan's board limit first and build everything on **one** board.
 
 ### 1. Board and Frame Structure
 
@@ -578,12 +578,11 @@ All data shown is synthetic or generic.
 | **Meaning Without Color** | Every step carries a text prefix, `[MANUAL]`, `[AUTO]`, or `[CONTROL]`, so the diagram stays readable in grayscale |
 | **Alignment** | Align every node to the grid so connectors run straight wherever possible |
 
-### 14. Export and Quality Checks
+### 14. Delivery and Quality Checks
 
-1. Select all three frames, or select the whole board.
-2. Export the board as a `PNG` at the highest resolution offered.
-3. Save the file as `miro_as_is_to_be_canvas.png` inside the `assets/` folder of the repository.
-4. Run every check in the table below.
+1. The delivered canvas is two `PNG` images rendered from one `SVG` drawing: `assets/as_is_canvas.png` (the title, Frame 1, and Frame 3, 2980 by 1688 pixels) and `assets/to_be_canvas.png` (Frame 2 and Frame 3, 2980 by 1988 pixels).
+2. If the canvas is rebuilt in `Miro`, select all three frames, or the whole board, export each frame, with the legend, as a separate `PNG` at the highest resolution offered, and save them over those file names.
+3. Run every check in the table below on whichever version is published.
 
 | # | Quality Check | Pass Condition |
 |:--|:---|:---|
@@ -595,10 +594,10 @@ All data shown is synthetic or generic.
 | 6 | Readability | At 100% zoom, no text is clipped, overlapping, or smaller than 12 |
 | 7 | Crossings | No connector crosses a node, and crossings between connectors are kept to a minimum |
 | 8 | Field names | Every field name in a sticky note matches `DATA_GLOSSARY.md` exactly |
-| 9 | Disclaimer | The three-line note is present in Frame 3 |
+| 9 | Disclaimer | The three-line note is present in Frame 3, and Frame 3 appears under each image |
 | 10 | Data | No real prospect, company, or personal data appears anywhere |
 
-> 📌 **[FALLBACK]**: If a single exported image is not legible when opened at full size, export each frame separately as `miro_as_is.png` and `miro_to_be.png`. `README.md` embeds only one image and would then need a correction.
+> 📌 **[DELIVERY NOTE]**: One combined image was too tall to read comfortably when opened at full size, so the canvas is delivered as two images, one per frame. `README.md` embeds both.
 
 ---
 
@@ -625,7 +624,7 @@ All data shown is synthetic or generic.
 | 3 | Gaps `GT-07`, `GT-08`, and `GT-09` are open | The process is made correct and traceable by this repository, but it is not made hands-free |
 | 4 | Routing from the `Lightning Experience` interface is unconfirmed | `T7` depends on the outcome of the smoke test in `docs/SANDBOX_BUILD_RUNBOOK.md`, Phase 9 |
 | 5 | Effort is sized relatively, not in hours | No hour estimate is defensible without team and tooling data |
-| 6 | The canvas is a specification until it is drawn | The `Miro` board and the exported image must be produced by hand |
+| 6 | The canvas was drawn as a vector diagram, not built in `Miro` | The specification is written in `Miro` terms but has not been executed in `Miro`. A rebuild there would be done by hand. |
 
 ---
 
@@ -636,4 +635,4 @@ All data shown is synthetic or generic.
 | `payloads/web_form_payload_sample.json` | Supplies the records that the `To-Be` process in this document operates on |
 | `docs/VALIDATION_TEST_MATRIX.md` | Tests `T5` and `T7`, and records the outcome that decides whether `GT-05` is closed. `GT-05` closed for file loads, branch A. |
 | `docs/METABASE_PIPELINE_VIEW.md` | Closes `GT-10` and defines `T9` |
-| `README.md` | Embeds `assets/miro_as_is_to_be_canvas.png` once the canvas is exported |
+| `README.md` | Embeds `assets/as_is_canvas.png` and `assets/to_be_canvas.png` |

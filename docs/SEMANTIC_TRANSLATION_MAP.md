@@ -12,7 +12,7 @@
 |:---|:---|
 | **Skill Demonstrated** | **Data Semantic & Translation Mapping** (Skill) |
 | **Analysis Classification** | Descriptive / Diagnostic |
-| **Tools Used** | `Markdown` for the rule documentation, `Miro` for the process lane that shows this layer in context (see `docs/AS_IS_TO_BE_GAP_ANALYSIS.md`) |
+| **Tools Used** | `Markdown` for the rule documentation. The process lane that shows this layer in context is part of the canvas described in `docs/AS_IS_TO_BE_GAP_ANALYSIS.md`. |
 | **Authoritative Vocabulary** | `DATA_GLOSSARY.md` |
 | **Upstream Standards Referenced** | `ISO 3166-1 alpha-2` for country codes, `ISO 4217` for currency codes |
 | **Input Format** | `JSON` payload with 10 keys, defined in the Payload Key Map below |
