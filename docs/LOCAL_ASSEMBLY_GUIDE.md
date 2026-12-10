@@ -15,10 +15,10 @@
 | **Editor** | `VS Code`, used for viewing and editing text only |
 | **Version Control** | `Git`, installed as a standalone application and not integrated into `VS Code` |
 | **Package Installs** | None. No `pip install` is required anywhere in this repository. |
-| **Files in the Final Repository** | 15 |
+| **Files in the Final Repository** | 16 |
 | **Files Delivered as Text** | 11, including this guide and the `LICENSE` |
-| **Files You Produce** | 4 images in `assets/`, two of which (the process canvas) are delivered as finished images |
-| **Companion Files** | `README.md`, `docs/VALIDATION_TEST_MATRIX.md`, `docs/METABASE_PIPELINE_VIEW.md` |
+| **Files You Produce** | 5 images in `assets/`. Two process canvases and two dashboard images are delivered as finished images, and the `Schema Builder` screenshot is yours. |
+| **Companion Files** | `README.md`, `docs/VALIDATION_TEST_MATRIX.md`, `docs/SALESFORCE_DASHBOARD_VIEW.md` |
 
 ### Conventions in This Guide
 
@@ -84,7 +84,7 @@
 
 ---
 
-## 🗂️ The Final 15-File Repository Index
+## 🗂️ The Final 16-File Repository Index
 
 | # | Path | Type | Origin | Purpose |
 |:--|:---|:---|:---|:---|
@@ -96,21 +96,22 @@
 | 6 | `payloads/web_form_payload_sample.json` | `JSON` | Delivered, File 6 | Raw synthetic payloads and expected outcomes |
 | 7 | `payloads/lead_import_batch_01.csv` | `CSV` | Delivered, File 6b | Translated records for the `Data Import Wizard` |
 | 8 | `docs/VALIDATION_TEST_MATRIX.md` | `Markdown` | Delivered, File 7 | 47 test cases and the load procedure |
-| 9 | `docs/METABASE_PIPELINE_VIEW.md` | `Markdown` | Delivered, File 8 | Reporting layer specification |
+| 9 | `docs/SALESFORCE_DASHBOARD_VIEW.md` | `Markdown` | Delivered, File 8 | Reporting layer specification and build record |
 | 10 | `docs/LOCAL_ASSEMBLY_GUIDE.md` | `Markdown` | Delivered, File 9 (this file) | Local assembly and publication |
 | 11 | `assets/as_is_canvas.png` | `PNG` | **You add** | `As-Is` process canvas, delivered as a finished image drawn from an `SVG` |
 | 12 | `assets/to_be_canvas.png` | `PNG` | **You add** | `To-Be` process canvas, delivered as a finished image drawn from an `SVG` |
 | 13 | `assets/schema_builder_relationships.png` | `PNG` | **You produce** | `Schema Builder` screenshot |
-| 14 | `assets/metabase_pipeline_view.png` | `PNG` | **You produce** | `Metabase` dashboard screenshot |
-| 15 | `LICENSE` | Text | Delivered after the test run | `MIT` licence. The copyright holder is the public identity `Dgs-analytics`. |
+| 14 | `assets/salesforce_pipeline_dashboard.png` | `PNG` | **You add** | Full `Salesforce` dashboard, delivered as a finished image joined from view-mode screenshots |
+| 15 | `assets/salesforce_pipeline_dashboard_overview.png` | `PNG` | **You add** | Header and four charts of the dashboard, delivered as a finished image for the `README.md` |
+| 16 | `LICENSE` | Text | Delivered after the test run | `MIT` licence. The copyright holder is the public identity `Dgs-analytics`. |
 
-> ⚠️ **[OPERATIONAL SYSTEM TRAP]**: Until files 11 to 14 exist, the four images embedded in `README.md` display as broken images on `GitHub`. Do not make the repository public before they exist.
+> ⚠️ **[OPERATIONAL SYSTEM TRAP]**: Until files 11 to 15 exist, the four images embedded in `README.md` display as broken images on `GitHub`, and the link under the dashboard image is dead. Do not make the repository public before they exist.
 
-### Optional Sixteenth File
+### Optional Seventeenth File
 
 | Path | Type | Purpose |
 |:---|:---|:---|
-| `.gitignore` | Text | A safety net that stops working `CSV` files from being committed by accident. It is outside the 15-file count, and it is optional because `docs/VALIDATION_TEST_MATRIX.md` already tells you to keep working files outside the repository. |
+| `.gitignore` | Text | A safety net that stops working `CSV` files from being committed by accident. It is outside the 16-file count, and it is optional because `docs/VALIDATION_TEST_MATRIX.md` already tells you to keep working files outside the repository. |
 
 ---
 
@@ -127,7 +128,7 @@ salesforce-pipeline-lead-routing/
 ├── docs/
 │   ├── AS_IS_TO_BE_GAP_ANALYSIS.md
 │   ├── LOCAL_ASSEMBLY_GUIDE.md
-│   ├── METABASE_PIPELINE_VIEW.md
+│   ├── SALESFORCE_DASHBOARD_VIEW.md
 │   ├── SANDBOX_BUILD_RUNBOOK.md
 │   ├── SEMANTIC_TRANSLATION_MAP.md
 │   └── VALIDATION_TEST_MATRIX.md
@@ -138,7 +139,8 @@ salesforce-pipeline-lead-routing/
 │
 └── assets/
     ├── as_is_canvas.png
-    ├── metabase_pipeline_view.png
+    ├── salesforce_pipeline_dashboard.png
+    ├── salesforce_pipeline_dashboard_overview.png
     ├── schema_builder_relationships.png
     └── to_be_canvas.png
 ```
@@ -224,7 +226,7 @@ Expected output of `ls`: three entries, `assets`, `docs`, and `payloads`.
 `Git Bash`
 
 ```bash
-ls -lt ~/Downloads | grep -i -E "README|DATA_GLOSSARY|RUNBOOK|SEMANTIC|GAP_ANALYSIS|VALIDATION|METABASE|ASSEMBLY|web_form_payload|lead_import"
+ls -lt ~/Downloads | grep -i -E "README|DATA_GLOSSARY|RUNBOOK|SEMANTIC|GAP_ANALYSIS|VALIDATION|DASHBOARD|ASSEMBLY|web_form_payload|lead_import"
 ```
 
 The `-t` option lists the **newest first**.
@@ -251,7 +253,7 @@ cp ~/Downloads/SANDBOX_BUILD_RUNBOOK.md docs/
 cp ~/Downloads/SEMANTIC_TRANSLATION_MAP.md docs/
 cp ~/Downloads/AS_IS_TO_BE_GAP_ANALYSIS.md docs/
 cp ~/Downloads/VALIDATION_TEST_MATRIX.md docs/
-cp ~/Downloads/METABASE_PIPELINE_VIEW.md docs/
+cp ~/Downloads/SALESFORCE_DASHBOARD_VIEW.md docs/
 cp ~/Downloads/LOCAL_ASSEMBLY_GUIDE.md docs/
 cp ~/Downloads/web_form_payload_sample.json payloads/
 cp ~/Downloads/lead_import_batch_01.csv payloads/
@@ -285,7 +287,7 @@ find . -type f | sort
 find . -type f | wc -l
 ```
 
-Expected result before the four assets exist: **10** lines from the first command, and the number `10` from the second.
+Expected result before the five assets exist: **10** lines from the first command, and the number `10` from the second.
 
 | Expected Entry |
 |:---|
@@ -293,7 +295,7 @@ Expected result before the four assets exist: **10** lines from the first comman
 | `./README.md` |
 | `./docs/AS_IS_TO_BE_GAP_ANALYSIS.md` |
 | `./docs/LOCAL_ASSEMBLY_GUIDE.md` |
-| `./docs/METABASE_PIPELINE_VIEW.md` |
+| `./docs/SALESFORCE_DASHBOARD_VIEW.md` |
 | `./docs/SANDBOX_BUILD_RUNBOOK.md` |
 | `./docs/SEMANTIC_TRANSLATION_MAP.md` |
 | `./docs/VALIDATION_TEST_MATRIX.md` |
@@ -310,21 +312,21 @@ Each command counts the lines that contain a marker unique to the **current** ve
 
 ```bash
 grep -c "LOCAL_ASSEMBLY_GUIDE.md" README.md
-grep -c "Metabase Cloud" README.md
+grep -c "salesforce_pipeline_dashboard_overview.png" README.md
 grep -c "Master-Detail" README.md
 grep -c "lead_import_batch_01.csv" README.md
 grep -c "N6" docs/SEMANTIC_TRANSLATION_MAP.md
 grep -c "Pipe-delimited list" docs/SANDBOX_BUILD_RUNBOOK.md
 grep -c "CR-01" docs/SANDBOX_BUILD_RUNBOOK.md
 grep -c "47 cases" docs/VALIDATION_TEST_MATRIX.md
-grep -c "14-day free trial" docs/METABASE_PIPELINE_VIEW.md
+grep -c "Hosting Decision Record" docs/SALESFORCE_DASHBOARD_VIEW.md
 grep -c "GT-12" docs/AS_IS_TO_BE_GAP_ANALYSIS.md
 grep -c "VR09_Country_Belongs_To_Territory" DATA_GLOSSARY.md
 grep -c "record_count" payloads/web_form_payload_sample.json
 grep -c "Intake_Country_Raw__c" DATA_GLOSSARY.md
 grep -c "Intake_Country_Raw__c" docs/SEMANTIC_TRANSLATION_MAP.md
 grep -c "Intake_Country_Raw__c" docs/VALIDATION_TEST_MATRIX.md
-grep -c "Intake Country Raw" docs/METABASE_PIPELINE_VIEW.md
+grep -c "Intake Country Raw" docs/SALESFORCE_DASHBOARD_VIEW.md
 grep -c "Intake Country Raw" payloads/lead_import_batch_01.csv
 wc -l payloads/lead_import_batch_01.csv
 ```
@@ -332,21 +334,21 @@ wc -l payloads/lead_import_batch_01.csv
 | Command Target | Expected Count | If Different |
 |:---|:---|:---|
 | `README.md`, `LOCAL_ASSEMBLY_GUIDE.md` | 1 | An older `README.md`. Download the latest card. |
-| `README.md`, `Metabase Cloud` | 1 | An older `README.md` |
+| `README.md`, `salesforce_pipeline_dashboard_overview.png` | 4 | An older `README.md` |
 | `README.md`, `Master-Detail` | 1 | An older `README.md` |
 | `README.md`, `lead_import_batch_01.csv` | 1 | An older `README.md` |
 | `docs/SEMANTIC_TRANSLATION_MAP.md`, `N6` | 2 | An older copy without the blank-value rule |
 | `docs/SANDBOX_BUILD_RUNBOOK.md`, `Pipe-delimited list` | 1 | An older copy |
 | `docs/SANDBOX_BUILD_RUNBOOK.md`, `CR-01` | 7 | An older copy, from before the `Country` dropdown change |
 | `docs/VALIDATION_TEST_MATRIX.md`, `47 cases` | 1 | An older copy that says 46 |
-| `docs/METABASE_PIPELINE_VIEW.md`, `14-day free trial` | 1 | A wrong file |
+| `docs/SALESFORCE_DASHBOARD_VIEW.md`, `Hosting Decision Record` | 1 | An older copy, or a wrong file |
 | `docs/AS_IS_TO_BE_GAP_ANALYSIS.md`, `GT-12` | 1 | A wrong file |
 | `DATA_GLOSSARY.md`, `VR09_Country_Belongs_To_Territory` | 1 | A wrong file |
 | `payloads/web_form_payload_sample.json`, `record_count` | 1 | A wrong file |
 | `DATA_GLOSSARY.md`, `Intake_Country_Raw__c` | 4 | An older copy, from before the `Country` dropdown change |
 | `docs/SEMANTIC_TRANSLATION_MAP.md`, `Intake_Country_Raw__c` | 4 | An older copy |
 | `docs/VALIDATION_TEST_MATRIX.md`, `Intake_Country_Raw__c` | 6 | An older copy |
-| `docs/METABASE_PIPELINE_VIEW.md`, `Intake Country Raw` | 5 | An older copy |
+| `docs/SALESFORCE_DASHBOARD_VIEW.md`, `Intake Country Raw` | 3 | An older copy |
 | `payloads/lead_import_batch_01.csv`, `Intake Country Raw` | 1 | An older `CSV` that would fail the import because `Country` holds aliases the dropdown rejects |
 | `payloads/lead_import_batch_01.csv`, line count | `5` followed by the file name | A modified file. The `CSV` must have a header and 4 data rows. |
 
@@ -357,7 +359,7 @@ wc -l payloads/lead_import_batch_01.csv
 `Git Bash`
 
 ```bash
-ls -l DATA_GLOSSARY.md docs/SEMANTIC_TRANSLATION_MAP.md docs/AS_IS_TO_BE_GAP_ANALYSIS.md docs/SANDBOX_BUILD_RUNBOOK.md docs/VALIDATION_TEST_MATRIX.md docs/METABASE_PIPELINE_VIEW.md
+ls -l DATA_GLOSSARY.md docs/SEMANTIC_TRANSLATION_MAP.md docs/AS_IS_TO_BE_GAP_ANALYSIS.md docs/SANDBOX_BUILD_RUNBOOK.md docs/VALIDATION_TEST_MATRIX.md docs/SALESFORCE_DASHBOARD_VIEW.md
 ```
 
 Expected output: six lines, one per file, and no error.
@@ -390,7 +392,7 @@ If `Git Bash` reports `code: command not found`, open `VS Code` from the `Start`
 | Blockquotes | Every `[OPERATIONAL SYSTEM TRAP]` and other tagged block renders as an indented quote |
 | Code capsules | Every field name, tool name, and file name appears in a gray monospace capsule |
 | Text flowcharts | The vertical flow boxes line up with no broken borders |
-| Images | Three broken-image icons. **This is expected until section 7.** |
+| Images | Four broken-image icons. **This is expected until section 7.** |
 
 Repeat the preview for every file in `docs/` and for `DATA_GLOSSARY.md`.
 
@@ -463,9 +465,9 @@ Expected output: `git log --oneline` prints one line, and `git show --stat HEAD`
 
 ---
 
-## 7️⃣ Section 7 — Add the Four Assets
+## 7️⃣ Section 7 — Add the Five Assets
 
-Do this after you have produced the four images, following `docs/AS_IS_TO_BE_GAP_ANALYSIS.md`, `docs/SANDBOX_BUILD_RUNBOOK.md`, and `docs/METABASE_PIPELINE_VIEW.md`.
+Do this after you have the five images, following `docs/AS_IS_TO_BE_GAP_ANALYSIS.md`, `docs/SANDBOX_BUILD_RUNBOOK.md`, and `docs/SALESFORCE_DASHBOARD_VIEW.md`.
 
 ### 7.1 Required Names
 
@@ -474,7 +476,8 @@ Do this after you have produced the four images, following `docs/AS_IS_TO_BE_GAP
 | `As-Is` process canvas | `as_is_canvas.png` | `docs/AS_IS_TO_BE_GAP_ANALYSIS.md`, section 14 of the canvas specification |
 | `To-Be` process canvas | `to_be_canvas.png` | `docs/AS_IS_TO_BE_GAP_ANALYSIS.md`, section 14 of the canvas specification |
 | `Schema Builder` | `schema_builder_relationships.png` | `docs/SANDBOX_BUILD_RUNBOOK.md`, section 10.1 |
-| `Metabase` dashboard | `metabase_pipeline_view.png` | `docs/METABASE_PIPELINE_VIEW.md`, section 7.2 |
+| `Salesforce` dashboard, full | `salesforce_pipeline_dashboard.png` | `docs/SALESFORCE_DASHBOARD_VIEW.md`, section 5.2 |
+| `Salesforce` dashboard, header and four charts | `salesforce_pipeline_dashboard_overview.png` | `docs/SALESFORCE_DASHBOARD_VIEW.md`, section 5.2 |
 
 > ⚠️ **[OPERATIONAL SYSTEM TRAP]**: **File names are case-sensitive on `GitHub` even though `Windows` ignores case.** An image named `As_Is_To_Be_Canvas.png` displays correctly in a local preview and appears broken on `GitHub`. Use the lowercase names exactly as shown.
 
@@ -489,12 +492,13 @@ cd ~/Documents/portfolio-repos/salesforce-pipeline-lead-routing
 cp ~/Downloads/as_is_canvas.png assets/
 cp ~/Downloads/to_be_canvas.png assets/
 cp ~/Downloads/schema_builder_relationships.png assets/
-cp ~/Downloads/metabase_pipeline_view.png assets/
+cp ~/Downloads/salesforce_pipeline_dashboard.png assets/
+cp ~/Downloads/salesforce_pipeline_dashboard_overview.png assets/
 ls assets
 grep -o "assets/[A-Za-z_.]*png" README.md | sort -u
 ```
 
-Expected output: `ls assets` prints the four file names. The `grep` command prints the same four names, each preceded by `assets/`. The two lists must match character for character.
+Expected output: `ls assets` prints the five file names. The `grep` command prints the same five names, each preceded by `assets/`. The two lists must match character for character.
 
 ### 7.3 Redact Before Committing
 
@@ -504,7 +508,7 @@ Open each image in `VS Code` or an image viewer and check for personal informati
 |:---|:---|:---|
 | `schema_builder_relationships.png` | The `Salesforce` username, your email, or the org domain in the browser address bar or header | Crop or blur |
 | `as_is_canvas.png` and `to_be_canvas.png` | Nothing personal is expected, because the images are drawings with no account header | Open each once and confirm no personal name appears |
-| `metabase_pipeline_view.png` | The email address or instance name in the header | Crop or blur |
+| `salesforce_pipeline_dashboard.png` and `salesforce_pipeline_dashboard_overview.png` | A browser tab, address bar, email address or org name | None expected, because the browser and `Salesforce` header are cropped out. Confirm that only the dashboard shows, with `Viewing as Dgs Analytics` as the only name. |
 
 ### 7.4 Commit the Assets
 
@@ -517,7 +521,7 @@ git commit -m "Add evidence screenshots"
 git log --oneline
 ```
 
-Expected output: 4 files under `Changes to be committed`, then a log with two lines.
+Expected output: 5 files under `Changes to be committed`, then a log with two lines.
 
 ---
 
@@ -548,7 +552,7 @@ In the repository's `About` panel, click the gear icon and paste the description
 A Go-To-Market (GTM) data dictionary schema engineered inside an enterprise sandbox layout to automate relational lead classification and eliminate cross-platform data corruption.
 ```
 
-Optionally add these topics: `salesforce`, `revops`, `lead-routing`, `data-dictionary`, `data-governance`, `metabase`, `process-mapping`.
+Optionally add these topics: `salesforce`, `revops`, `lead-routing`, `data-dictionary`, `data-governance`, `salesforce-dashboard`, `process-mapping`.
 
 ### 8.3 Connect and Push
 
@@ -597,7 +601,7 @@ git ls-files | wc -l
 | First `grep` | **One** line, from `docs/VALIDATION_TEST_MATRIX.md`, which mentions the `@` character in a spreadsheet warning. Any other line is an email address that is not `example.com` and must be removed. |
 | Second `grep` | The lines in the files that discuss passwords or tokens in a procedural sense, such as the `GitHub` sign-in note. It must contain **no actual credential**. |
 | `git status` | `nothing to commit, working tree clean` |
-| `git ls-files` count | `15` once all assets and the `LICENSE` are committed. `10` before. |
+| `git ls-files` count | `16` once all assets and the `LICENSE` are committed. `10` before. |
 
 > ⚠️ **[OPERATIONAL SYSTEM TRAP]**: The second `grep` may print lines even though the repository is clean, because several documents use the words `password` and `token` in explanations. Read each line. The audit passes if none contains a real secret.
 
@@ -607,7 +611,7 @@ git ls-files | wc -l
 |:--|:---|:---|
 | 1 | Synthetic data only | Every email ends in `example.com`, and every name and company is invented |
 | 2 | No personal details | No home address, phone number, employer name, or personal email appears in any file or image |
-| 3 | Images display | On the `GitHub` page for `README.md`, all four images render, and no broken-image icon appears |
+| 3 | Images display | On the `GitHub` page for `README.md`, all four embedded images render, the link under the dashboard image opens the full dashboard image, and no broken-image icon appears |
 | 4 | Links work | Every link in `README.md` opens the right file on `GitHub` |
 | 5 | Tables render | Tables in each file show borders and aligned columns on `GitHub` |
 | 6 | `JSON` renders | `payloads/web_form_payload_sample.json` displays with `GitHub`'s formatting and no error |
@@ -650,7 +654,7 @@ When every check passes:
 | 3 | `code .` depends on `VS Code` being on the command path | The manual fallback is given |
 | 4 | The audit searches for obvious personal strings in text files only | It cannot inspect the contents of images. Section 7.3 covers images manually. |
 | 5 | The version check relies on marker text | A hand-edited file could pass or fail it for the wrong reason |
-| 6 | Content of the four assets is not checked by this guide | Their correctness is checked in the documents that produce them |
+| 6 | Content of the five assets is not checked by this guide | Their correctness is checked in the documents that produce them |
 
 ---
 
@@ -660,8 +664,8 @@ The repository is complete when all of the following are true.
 
 | # | Criterion |
 |:--|:---|
-| 1 | `git ls-files` prints 15 and `git status` reports a clean working tree |
-| 2 | The four images render on the `GitHub` `README.md` |
+| 1 | `git ls-files` prints 16 and `git status` reports a clean working tree |
+| 2 | The four embedded images render on the `GitHub` `README.md`, and the dashboard link opens the full image |
 | 3 | The first audit command in section 9.1 returns only the one expected line |
 | 4 | The Execution Log in `docs/VALIDATION_TEST_MATRIX.md` has been completed, or the repository states nowhere that the tests passed |
 | 5 | The repository is set to `Public` |

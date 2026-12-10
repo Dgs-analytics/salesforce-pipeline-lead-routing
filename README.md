@@ -44,10 +44,10 @@ A fast-growing B2B SaaS startup is losing deals because raw marketing sign-ups a
 | Build Environment | `Salesforce Developer Sandbox` | Hosts the custom schema, validation rules, and assignment logic | `docs/SANDBOX_BUILD_RUNBOOK.md` |
 | Process Mapping | `SVG` swimlane drawing | Draws the `As-Is` and `To-Be` process lanes. The specification is written in `Miro` terms so it can be rebuilt in `Miro`. | `docs/AS_IS_TO_BE_GAP_ANALYSIS.md` |
 | Intake Format | `JSON` | Represents the raw web-form payload that the system must absorb | `payloads/web_form_payload_sample.json` |
-| Reporting Layer | `Metabase` | Displays pipeline movement from a `CSV` snapshot of the `Lead` object | `docs/METABASE_PIPELINE_VIEW.md` |
+| Reporting Layer | `Salesforce Dashboards` | Displays a pipeline view built from saved `Salesforce Reports` on the `Lead` object | `docs/SALESFORCE_DASHBOARD_VIEW.md` |
 | Documentation Layer | `Markdown` | Carries the data dictionary, runbook, and gap analysis | `DATA_GLOSSARY.md` |
 
-> ⚠️ **[OPERATIONAL SYSTEM TRAP]**: `Metabase` does not ship a native `Salesforce` connector. The reporting layer in this repository therefore reads a `CSV` export of a `Salesforce Reports` output. It is a snapshot view, not a live feed, and it is documented as such in `docs/METABASE_PIPELINE_VIEW.md`.
+> ⚠️ **[OPERATIONAL SYSTEM TRAP]**: The reporting layer is a native `Salesforce` dashboard inside the `Developer Edition` org. It is current as of its last refresh, and only a logged-in user of that org can open it, and only while the org exists. It is not a public link. The screenshots in `assets/` are the permanent record, and the build is documented in `docs/SALESFORCE_DASHBOARD_VIEW.md`.
 
 ---
 
@@ -90,7 +90,7 @@ A fast-growing B2B SaaS startup is losing deals because raw marketing sign-ups a
                               ▼
 ┌──────────────────────────────────────────────────────────────┐
 │  STAGE 6 — PIPELINE REPORTING                                │
-│  Salesforce Reports → CSV snapshot → Metabase view           │
+│  Salesforce Reports → Salesforce Dashboard view              │
 └──────────────────────────────────────────────────────────────┘
 ```
 
@@ -180,7 +180,8 @@ Findings that changed the design of the test or the documentation:
 | `As-Is` process canvas | `assets/as_is_canvas.png` | Vector drawing (`SVG` rendered to `PNG`) |
 | `To-Be` process canvas | `assets/to_be_canvas.png` | Vector drawing (`SVG` rendered to `PNG`) |
 | Object relationship diagram | `assets/schema_builder_relationships.png` | `Schema Builder` in the `Salesforce Developer Sandbox` |
-| Pipeline movement view | `assets/metabase_pipeline_view.png` | `Metabase` |
+| Pipeline dashboard, header and four charts | `assets/salesforce_pipeline_dashboard_overview.png` | Native `Salesforce` dashboard in the `Salesforce Developer Sandbox` |
+| Pipeline dashboard, full | `assets/salesforce_pipeline_dashboard.png` | Native `Salesforce` dashboard in the `Salesforce Developer Sandbox` |
 
 ![As-Is process canvas](assets/as_is_canvas.png)
 
@@ -188,7 +189,9 @@ Findings that changed the design of the test or the documentation:
 
 ![Object relationship diagram](assets/schema_builder_relationships.png)
 
-![Pipeline movement view](assets/metabase_pipeline_view.png)
+[![Pipeline dashboard: header and four charts](assets/salesforce_pipeline_dashboard_overview.png)](assets/salesforce_pipeline_dashboard.png)
+
+*Native `Salesforce` dashboard built on synthetic data, 4 records. Click the image for the full dashboard, including the routing check, the zero-exceptions tile and both raw-to-translated audit tables. The dashboard exists only inside the org, so these images are its permanent record.*
 
 ---
 
@@ -206,7 +209,7 @@ salesforce-pipeline-lead-routing/
 │   ├── AS_IS_TO_BE_GAP_ANALYSIS.md        ← Skill 2 evidence
 │   ├── SANDBOX_BUILD_RUNBOOK.md           ← Exact build steps in the Developer Edition org
 │   ├── VALIDATION_TEST_MATRIX.md          ← Rule-by-rule test cases
-│   ├── METABASE_PIPELINE_VIEW.md          ← Reporting layer specification
+│   ├── SALESFORCE_DASHBOARD_VIEW.md       ← Reporting layer specification and build record
 │   └── LOCAL_ASSEMBLY_GUIDE.md            ← Local folder, Git, and publication procedure
 │
 ├── payloads/
@@ -217,7 +220,8 @@ salesforce-pipeline-lead-routing/
     ├── as_is_canvas.png
     ├── to_be_canvas.png
     ├── schema_builder_relationships.png
-    └── metabase_pipeline_view.png
+    ├── salesforce_pipeline_dashboard_overview.png
+    └── salesforce_pipeline_dashboard.png
 ```
 
 ---
@@ -229,7 +233,7 @@ salesforce-pipeline-lead-routing/
 | Define the schema, validation, and routing logic declaratively | Contain `Apex`, `Python`, or any executable script |
 | Use synthetic data to prove each rule | Use or store real prospect or customer data |
 | Document a repeatable build in a free `Salesforce Developer Edition` org | Claim a live production deployment |
-| Present pipeline movement from a `CSV` snapshot in `Metabase` | Claim a real-time `Salesforce` to `Metabase` sync |
+| Present a pipeline view as a native `Salesforce` dashboard on synthetic data | Claim that the dashboard can be opened from a public link, or that it reads a real pipeline |
 | State the 10-hour weekly manual effort as a scenario premise | Claim a measured time saving from a real employer |
 
 > ⚠️ **[ENVIRONMENT RISK]**: Free `Salesforce Developer Edition` orgs can be terminated by Salesforce after a period of inactivity. The screenshots in `assets/` and the specifications in this repository are the durable record of the build. Capture them while the org is active.
@@ -241,4 +245,4 @@ salesforce-pipeline-lead-routing/
 1. Create a free `Salesforce Developer Edition` org.
 2. Follow [`docs/SANDBOX_BUILD_RUNBOOK.md`](docs/SANDBOX_BUILD_RUNBOOK.md) to create the objects, fields, relationships, and rules.
 3. Load the synthetic records described in [`docs/VALIDATION_TEST_MATRIX.md`](docs/VALIDATION_TEST_MATRIX.md) and confirm that each rule behaves as specified.
-4. Export the `Lead` report as a `CSV` and load it into `Metabase` as specified in [`docs/METABASE_PIPELINE_VIEW.md`](docs/METABASE_PIPELINE_VIEW.md). The build uses `Metabase Cloud` on a time-limited free trial, so `assets/metabase_pipeline_view.png` is the durable record of the dashboard.
+4. Build the saved reports and the dashboard as specified in [`docs/SALESFORCE_DASHBOARD_VIEW.md`](docs/SALESFORCE_DASHBOARD_VIEW.md). The dashboard exists only inside the org, so `assets/salesforce_pipeline_dashboard.png` and `assets/salesforce_pipeline_dashboard_overview.png` are its durable record.

@@ -163,7 +163,7 @@ This check decides whether the standard `Country` field accepts free text or onl
 
 Apply this only if the check above showed a dropdown.
 
-> 📌 **[CHANGE STATUS]**: **`CR-01` is APPLIED.** The builder reported a dropdown in check 0.3 on 2026-11-16, so every document in this repository was amended in one pass: `DATA_GLOSSARY.md`, this runbook, `docs/SEMANTIC_TRANSLATION_MAP.md`, `docs/VALIDATION_TEST_MATRIX.md`, `docs/AS_IS_TO_BE_GAP_ANALYSIS.md`, `docs/METABASE_PIPELINE_VIEW.md`, `docs/LOCAL_ASSEMBLY_GUIDE.md`, and `payloads/lead_import_batch_01.csv`. A reader whose org shows a plain text box does not need this change, but building the tenth field anyway is harmless.
+> 📌 **[CHANGE STATUS]**: **`CR-01` is APPLIED.** The builder reported a dropdown in check 0.3 on 2026-11-16, so every document in this repository was amended in one pass: `DATA_GLOSSARY.md`, this runbook, `docs/SEMANTIC_TRANSLATION_MAP.md`, `docs/VALIDATION_TEST_MATRIX.md`, `docs/AS_IS_TO_BE_GAP_ANALYSIS.md`, `docs/SALESFORCE_DASHBOARD_VIEW.md`, `docs/LOCAL_ASSEMBLY_GUIDE.md`, and `payloads/lead_import_batch_01.csv`. A reader whose org shows a plain text box does not need this change, but building the tenth field anyway is harmless.
 
 | Item | Detail |
 |:---|:---|

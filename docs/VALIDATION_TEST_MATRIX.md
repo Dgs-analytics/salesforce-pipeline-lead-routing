@@ -739,5 +739,5 @@ Rows 10 and 11 come from an exploratory check made on `12/09/2026`, after the 47
 
 | Next File | What It Consumes From This Matrix |
 |:---|:---|
-| `docs/METABASE_PIPELINE_VIEW.md` | The four-lead final state and the `OwnerId` results from `TS-14`, which decide what the pipeline view can honestly show |
+| `docs/SALESFORCE_DASHBOARD_VIEW.md` | The four-lead final state and the `OwnerId` results from `TS-14`, which decide what the dashboard can honestly show |
 | Local assembly guide | The directory structure, and the rule that the working `CSV` copies stay out of the repository |

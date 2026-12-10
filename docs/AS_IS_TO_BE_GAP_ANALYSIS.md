@@ -18,7 +18,7 @@
 | **Process End** | A regional sales representative owns a classified lead |
 | **Out of Scope** | Sales follow-up, conversion, forecasting, and anything after the lead is owned |
 | **Authoritative Field Names** | `DATA_GLOSSARY.md` |
-| **Companion Files** | `docs/SEMANTIC_TRANSLATION_MAP.md`, `docs/SANDBOX_BUILD_RUNBOOK.md`, `docs/VALIDATION_TEST_MATRIX.md`, `docs/METABASE_PIPELINE_VIEW.md` |
+| **Companion Files** | `docs/SEMANTIC_TRANSLATION_MAP.md`, `docs/SANDBOX_BUILD_RUNBOOK.md`, `docs/VALIDATION_TEST_MATRIX.md`, `docs/SALESFORCE_DASHBOARD_VIEW.md` |
 | **Canvas Output** | `assets/as_is_canvas.png` and `assets/to_be_canvas.png` |
 
 ---
@@ -222,8 +222,8 @@ The baseline is the scenario premise from `README.md`. It is restated here so th
 ┌─────────────────────────────────┐  ┌─────────────────────────────────┐
 │  T8 — REPRESENTATIVE CLAIMS     │  │  T9 — [AUTO] PIPELINE VIEW      │
 │  Lane: Regional Sales Rep       │  │  Lane: Sales Operations Manager │
-│  Lead arrives classified        │  │  Salesforce Reports → CSV →     │
-│  No data re-check               │  │  Metabase snapshot              │
+│  Lead arrives classified        │  │  Salesforce Reports →           │
+│  No data re-check               │  │  Salesforce dashboard           │
 └─────────────────────────────────┘  └─────────────────────────────────┘
                      │
                      ▼
@@ -248,7 +248,7 @@ The baseline is the scenario premise from `README.md`. It is restated here so th
 | `A8` Representative re-checks data | `T8` Representative claims | Reduced | The lead arrives classified and validated, so the re-check is not needed |
 | `A9` Region correct? Bounce if not | `T3` and `T5` | Redirected | Errors are caught **before** routing and sent to exception review, not after a representative receives the lead |
 | None | `T3` Exception review | New control | A human decision point is introduced for what the rules cannot resolve |
-| None | `T9` Pipeline view | New control | Movement through the pipeline becomes visible |
+| None | `T9` Pipeline view | New control | The state of the pipeline becomes visible |
 
 ### Defect-to-Cause-Removal Map
 
@@ -289,7 +289,7 @@ Effort is expressed as relative size, not hours, because no team, volume, or too
 | `GT-07` | Translation at the source | Free-text inputs on the form | Controlled inputs that emit canonical tokens | None. **Not in this repository.** | Out of scope. Requires the form owner. | `L` |
 | `GT-08` | Automated load path | Manual entry | An integration delivers translated payloads to `Salesforce` | None. **Not in this repository.** | Out of scope. Requires engineering. | `XL` |
 | `GT-09` | Exception tooling | Not applicable | A queue or object that records held items with their `TR-` code | None. The hold register is a document concept only. | Out of scope. Building it would need `Flow` or custom code, which breaks the zero-script boundary. | `L` |
-| `GT-10` | Pipeline visibility | Not available | `Metabase` view from a `CSV` snapshot | `docs/METABASE_PIPELINE_VIEW.md` | Specified in `docs/METABASE_PIPELINE_VIEW.md` | `M` |
+| `GT-10` | Pipeline visibility | Not available | Native `Salesforce` dashboard built from saved reports | `docs/SALESFORCE_DASHBOARD_VIEW.md` | Specified and built in `docs/SALESFORCE_DASHBOARD_VIEW.md`. The dashboard exists only inside the org. | `M` |
 | `GT-11` | Email validation | Not available | A rule that checks email format | None | **Not closed.** No rule covers it. | `S` |
 | `GT-12` | Vocabulary governance | No owner or process | A named owner and a change procedure for alias tables and vocabularies | `docs/SEMANTIC_TRANSLATION_MAP.md`, Governance Note | Described. No owner is assigned. | `S` |
 
@@ -323,7 +323,7 @@ Durations are **not estimated**, because no volume, team size, or calendar data 
 | `W0` | Agree the vocabulary and tier boundaries | None | `S` | `DATA_GLOSSARY.md` is signed off |
 | `W1` | Build the schema, tokens, and validation gate | `W0` | `M` | Runbook Phases 1 to 7 complete and the nine rules active |
 | `W2` | Build routing and verify the whole chain | `W1` | `M` | Runbook Phases 8 and 9 complete and every test in `docs/VALIDATION_TEST_MATRIX.md` run |
-| `W3` | Add the reporting view | `W2` | `M` | `docs/METABASE_PIPELINE_VIEW.md` followed and the pipeline view captured |
+| `W3` | Add the reporting view | `W2` | `M` | `docs/SALESFORCE_DASHBOARD_VIEW.md` followed and the pipeline view captured |
 | `W4` | Controlled inputs at the source (`GT-07`), automated load (`GT-08`), exception tooling (`GT-09`) | `W0` only | `XL` | Not defined in this repository |
 
 > 📌 **[CRITICAL PATH]**: `W0` → `W1` → `W2` → `W3`. `W4` depends only on `W0` and could run in parallel, but it requires other teams and is not planned here.
@@ -497,7 +497,7 @@ If a node carries two markers, place them side by side. Do not stack them.
 | `T6` | Lane 3 | `C6` | Rectangle | `#E8F5E9` | `#2E7D32` | `T6: [AUTO] Compute Account_Size_Tier__c` |
 | `T7` | Lane 3 | `C7` | Rectangle | `#E8F5E9` | `#2E7D32` | `T7: [AUTO] Assign to regional Queue` |
 | `T8` | Lane 5 | `C8` | Rectangle | `#E8F5E9` | `#2E7D32` | `T8: Rep claims classified lead` |
-| `T9` | Lane 4 | `C8` | Rectangle | `#E8F5E9` | `#2E7D32` | `T9: [AUTO] Reports to CSV to Metabase view` |
+| `T9` | Lane 4 | `C8` | Rectangle | `#E8F5E9` | `#2E7D32` | `T9: [AUTO] Reports to dashboard view` |
 | `E2` | Lane 5 | `C9` | Start or end (rounded rectangle) | `#EEEEEE` | `#616161` | `E2: Lead is worked` |
 
 ### 9. Frame 2 Sticky Notes (Field Continuity)
@@ -611,7 +611,7 @@ All data shown is synthetic or generic.
 | `T5` Gate | `Country_ISO_Code__c`, `NumberOfEmployees`, `Billing_Currency_Code__c`, `Geographic_Territory_Code__c`, `Sales_Territory__c`, `Intake_Source_Payload_ID__c` | `VR01` to `VR09` | `docs/SANDBOX_BUILD_RUNBOOK.md`, Phase 7 |
 | `T6` Classify | `Account_Size_Tier__c`, `NumberOfEmployees` | Formula | `docs/SANDBOX_BUILD_RUNBOOK.md`, section 4.3 |
 | `T7` Route | `Geographic_Territory_Code__c`, `OwnerId` | `Lead Assignment Rules` entries 1 to 5 | `docs/SANDBOX_BUILD_RUNBOOK.md`, Phase 8 |
-| `T9` Pipeline view | All `Lead` fields in the report | None | `docs/METABASE_PIPELINE_VIEW.md` |
+| `T9` Pipeline view | All `Lead` fields in the report | None | `docs/SALESFORCE_DASHBOARD_VIEW.md` |
 
 ---
 
@@ -634,5 +634,5 @@ All data shown is synthetic or generic.
 |:---|:---|
 | `payloads/web_form_payload_sample.json` | Supplies the records that the `To-Be` process in this document operates on |
 | `docs/VALIDATION_TEST_MATRIX.md` | Tests `T5` and `T7`, and records the outcome that decides whether `GT-05` is closed. `GT-05` closed for file loads, branch A. |
-| `docs/METABASE_PIPELINE_VIEW.md` | Closes `GT-10` and defines `T9` |
+| `docs/SALESFORCE_DASHBOARD_VIEW.md` | Closes `GT-10` and defines `T9` |
 | `README.md` | Embeds `assets/as_is_canvas.png` and `assets/to_be_canvas.png` |
