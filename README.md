@@ -6,6 +6,34 @@
 
 ---
 
+## 🧭 Start Here
+
+| If you want to | Go to |
+|:---|:---|
+| See the finished build | [Visual Evidence](#-visual-evidence) |
+| Understand the design | [The Operational Problem](#-the-operational-problem-scenario-premise), [System Flow](#-system-flow-vertical-sequence), [Taxonomy Execution Layer](#-taxonomy-execution-layer) |
+| See how raw form values become clean tokens | [`docs/SEMANTIC_TRANSLATION_MAP.md`](docs/SEMANTIC_TRANSLATION_MAP.md) |
+| See the as-is and to-be process | [`docs/AS_IS_TO_BE_GAP_ANALYSIS.md`](docs/AS_IS_TO_BE_GAP_ANALYSIS.md) |
+| Read the test results | [`docs/VALIDATION_TEST_MATRIX.md`](docs/VALIDATION_TEST_MATRIX.md) |
+| See how the dashboard was built | [`docs/SALESFORCE_DASHBOARD_VIEW.md`](docs/SALESFORCE_DASHBOARD_VIEW.md) |
+| Rebuild it in your own org | [`docs/SANDBOX_BUILD_RUNBOOK.md`](docs/SANDBOX_BUILD_RUNBOOK.md) |
+| Look up a field or token | [`DATA_GLOSSARY.md`](DATA_GLOSSARY.md) |
+
+**Result at a glance** (from the recorded run in `docs/VALIDATION_TEST_MATRIX.md` and the dashboard in `docs/SALESFORCE_DASHBOARD_VIEW.md`):
+
+| Measure | Value |
+|:---|:---|
+| Synthetic leads in the final state | 4 |
+| Validation rules | 9 (`VR01` to `VR09`) |
+| Lead queues | 5 (four regional queues and one `Unrouted` queue) |
+| Test cases recorded | 47, all recorded as passed |
+| Routing exceptions on the dashboard | 0 of 4 leads |
+| Dashboard | 8 chart and table widgets and a footnote, in a `Salesforce` dashboard that exists only inside the org |
+
+> ⚠️ **[CONSTRUCTED DATA]**: The four leads and the 47 test cases were written to exercise every rule. They are a design check of the build, not findings about a real pipeline.
+
+---
+
 ## 📌 Repository Classification
 
 | Attribute | Value |

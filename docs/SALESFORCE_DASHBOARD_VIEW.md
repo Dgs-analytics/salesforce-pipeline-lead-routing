@@ -58,7 +58,7 @@
 
 ## 🗂️ Phase 1 — Build the Base Report
 
-*Plain-language purpose: create one saved report that lists the four leads with every column the dashboard needs. Four of the seven widgets read it directly.*
+*Plain-language purpose: create one saved report that lists the four leads with every column the dashboard needs. Three of the eight widgets, the routing check table and the two audit tables, read it directly.*
 
 1. Click the `App Launcher`, search for `Reports`, and open it.
 2. Click `New Report`.
@@ -97,7 +97,7 @@
 
 > ⚠️ **[OPERATIONAL SYSTEM TRAP]**: `Show Me` must be `All leads`. With the default `My leads`, leads owned by a queue do not appear, and the routing widgets show nothing.
 
-> ⚠️ **[OPERATIONAL SYSTEM TRAP]**: Build the other reports as copies of this one, and **never edit this report after copying**. `DB-05`, `DB-07` and the audit tables read it unchanged. In the recorded run it was re-checked after the other reports were built: 13 columns, 4 rows, total 233.
+> ⚠️ **[OPERATIONAL SYSTEM TRAP]**: Build the other reports as copies of this one, and **never edit this report after copying**. `DB-05` and the two `DB-07` audit tables read it unchanged. In the recorded run it was re-checked after the other reports were built: 13 columns, 4 rows, total 233.
 
 ---
 
@@ -222,9 +222,9 @@ Click the gear icon (`Properties`).
 
 > ⚠️ **[OPERATIONAL SYSTEM TRAP]**: The dashboard theme and palette change only the widgets. The page background stays light grey. Every widget also has its own `Widget Theme` setting, and all of them were set to `Dark`.
 
-### 4.3 Add the Seven Widgets
+### 4.3 Add the Widgets
 
-Click `Add Widget`, then `Chart or Table`. Select the report, set `Display As`, and fill in the title. Each new widget lands at the bottom of the page and must be dragged into place by its title bar. Resize with the square handles on the middle of an edge.
+Click `Add Widget`, then `Chart or Table`. Select the report, set `Display As`, and fill in the title. The seven specifications below produce eight widgets, because `DB-07` is two tables. Each new widget lands at the bottom of the page and must be dragged into place by its title bar. Resize with the square handles on the middle of an edge.
 
 #### `DB-01` — Leads by Territory
 
