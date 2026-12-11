@@ -1,6 +1,6 @@
 # 📋 `salesforce-pipeline-lead-routing`
 
-**A Go-To-Market (GTM) data dictionary schema engineered inside an enterprise sandbox layout to automate relational lead classification and eliminate cross-platform data corruption.**
+**A zero-script Salesforce RevOps build: a data dictionary, validation rules, territory queues and a native dashboard that turn messy web-form sign-ups into classified, routed Lead records. Synthetic data, free Developer Edition org.**
 
 > 📋 **[EXECUTIVE MEMO]**: *This repository documents a zero-script `Salesforce` build that converts unstructured marketing sign-up payloads into rigid, validated, territory-routed `Lead` records. Every artifact is a schema definition, a validation rule, a process map, or a data dictionary. No backend code, no custom `Apex`, and no integration middleware is used or required.*
 

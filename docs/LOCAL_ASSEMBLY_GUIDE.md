@@ -546,10 +546,10 @@ Expected output: 5 files under `Changes to be committed`, then a log with two li
 
 ### 8.2 Set the Repository Description
 
-In the repository's `About` panel, click the gear icon and paste the description below exactly. It is 179 characters, well inside the 350 limit.
+In the repository's `About` panel, click the gear icon and paste the description below exactly. It is 231 characters, well inside the 350 limit.
 
 ```text
-A Go-To-Market (GTM) data dictionary schema engineered inside an enterprise sandbox layout to automate relational lead classification and eliminate cross-platform data corruption.
+A zero-script Salesforce RevOps build: a data dictionary, validation rules, territory queues and a native dashboard that turn messy web-form sign-ups into classified, routed Lead records. Synthetic data, free Developer Edition org.
 ```
 
 Optionally add these topics: `salesforce`, `revops`, `lead-routing`, `data-dictionary`, `data-governance`, `salesforce-dashboard`, `process-mapping`.
