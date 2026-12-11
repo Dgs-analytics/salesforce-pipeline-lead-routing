@@ -240,8 +240,7 @@ salesforce-pipeline-lead-routing/
 │   ├── SANDBOX_BUILD_RUNBOOK.md           ← Exact build steps in the Developer Edition org
 │   ├── VALIDATION_TEST_MATRIX.md          ← Rule-by-rule test cases
 │   ├── SALESFORCE_DASHBOARD_VIEW.md       ← Reporting layer specification and build record
-│   ├── FINDINGS_AND_RECOMMENDATIONS.md    ← Computed findings, next steps and a cost frame
-│   └── LOCAL_ASSEMBLY_GUIDE.md            ← Local folder, Git, and publication procedure
+│   └── FINDINGS_AND_RECOMMENDATIONS.md    ← Computed findings, next steps and a cost frame
 │
 ├── payloads/
 │   ├── web_form_payload_sample.json       ← Synthetic raw intake data and expected outcomes
