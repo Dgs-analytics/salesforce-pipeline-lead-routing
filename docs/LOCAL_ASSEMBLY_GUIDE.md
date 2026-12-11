@@ -15,10 +15,10 @@
 | **Editor** | `VS Code`, used for viewing and editing text only |
 | **Version Control** | `Git`, installed as a standalone application and not integrated into `VS Code` |
 | **Package Installs** | None. No `pip install` is required anywhere in this repository. |
-| **Files in the Final Repository** | 16 |
-| **Files Delivered as Text** | 11, including this guide and the `LICENSE` |
+| **Files in the Final Repository** | 17 |
+| **Files Delivered as Text** | 12, including this guide and the `LICENSE` |
 | **Files You Produce** | 5 images in `assets/`. Two process canvases and two dashboard images are delivered as finished images, and the `Schema Builder` screenshot is yours. |
-| **Companion Files** | `README.md`, `docs/VALIDATION_TEST_MATRIX.md`, `docs/SALESFORCE_DASHBOARD_VIEW.md` |
+| **Companion Files** | `README.md`, `docs/VALIDATION_TEST_MATRIX.md`, `docs/SALESFORCE_DASHBOARD_VIEW.md`, `docs/FINDINGS_AND_RECOMMENDATIONS.md` |
 
 ### Conventions in This Guide
 
@@ -84,7 +84,7 @@
 
 ---
 
-## 🗂️ The Final 16-File Repository Index
+## 🗂️ The Final 17-File Repository Index
 
 | # | Path | Type | Origin | Purpose |
 |:--|:---|:---|:---|:---|
@@ -98,20 +98,21 @@
 | 8 | `docs/VALIDATION_TEST_MATRIX.md` | `Markdown` | Delivered, File 7 | 47 test cases and the load procedure |
 | 9 | `docs/SALESFORCE_DASHBOARD_VIEW.md` | `Markdown` | Delivered, File 8 | Reporting layer specification and build record |
 | 10 | `docs/LOCAL_ASSEMBLY_GUIDE.md` | `Markdown` | Delivered, File 9 (this file) | Local assembly and publication |
-| 11 | `assets/as_is_canvas.png` | `PNG` | **You add** | `As-Is` process canvas, delivered as a finished image drawn from an `SVG` |
-| 12 | `assets/to_be_canvas.png` | `PNG` | **You add** | `To-Be` process canvas, delivered as a finished image drawn from an `SVG` |
-| 13 | `assets/schema_builder_relationships.png` | `PNG` | **You produce** | `Schema Builder` screenshot |
-| 14 | `assets/salesforce_pipeline_dashboard.png` | `PNG` | **You add** | Full `Salesforce` dashboard, delivered as a finished image joined from view-mode screenshots |
-| 15 | `assets/salesforce_pipeline_dashboard_overview.png` | `PNG` | **You add** | Header and four charts of the dashboard, delivered as a finished image for the `README.md` |
-| 16 | `LICENSE` | Text | Delivered after the test run | `MIT` licence. The copyright holder is the public identity `Dgs-analytics`. |
+| 11 | `docs/FINDINGS_AND_RECOMMENDATIONS.md` | `Markdown` | Delivered, File 10 | Computed findings, recommended next steps and a cost frame |
+| 12 | `assets/as_is_canvas.png` | `PNG` | **You add** | `As-Is` process canvas, delivered as a finished image drawn from an `SVG` |
+| 13 | `assets/to_be_canvas.png` | `PNG` | **You add** | `To-Be` process canvas, delivered as a finished image drawn from an `SVG` |
+| 14 | `assets/schema_builder_relationships.png` | `PNG` | **You produce** | `Schema Builder` screenshot |
+| 15 | `assets/salesforce_pipeline_dashboard.png` | `PNG` | **You add** | Full `Salesforce` dashboard, delivered as a finished image joined from view-mode screenshots |
+| 16 | `assets/salesforce_pipeline_dashboard_overview.png` | `PNG` | **You add** | Header and four charts of the dashboard, delivered as a finished image for the `README.md` |
+| 17 | `LICENSE` | Text | Delivered after the test run | `MIT` licence. The copyright holder is the public identity `Dgs-analytics`. |
 
-> ⚠️ **[OPERATIONAL SYSTEM TRAP]**: Until files 11 to 15 exist, the four images embedded in `README.md` display as broken images on `GitHub`, and the link under the dashboard image is dead. Do not make the repository public before they exist.
+> ⚠️ **[OPERATIONAL SYSTEM TRAP]**: Until files 12 to 16 exist, the four images embedded in `README.md` display as broken images on `GitHub`, and the link under the dashboard image is dead. Do not make the repository public before they exist.
 
-### Optional Seventeenth File
+### Optional Eighteenth File
 
 | Path | Type | Purpose |
 |:---|:---|:---|
-| `.gitignore` | Text | A safety net that stops working `CSV` files from being committed by accident. It is outside the 16-file count, and it is optional because `docs/VALIDATION_TEST_MATRIX.md` already tells you to keep working files outside the repository. |
+| `.gitignore` | Text | A safety net that stops working `CSV` files from being committed by accident. It is outside the 17-file count, and it is optional because `docs/VALIDATION_TEST_MATRIX.md` already tells you to keep working files outside the repository. |
 
 ---
 
@@ -127,6 +128,7 @@ salesforce-pipeline-lead-routing/
 │
 ├── docs/
 │   ├── AS_IS_TO_BE_GAP_ANALYSIS.md
+│   ├── FINDINGS_AND_RECOMMENDATIONS.md
 │   ├── LOCAL_ASSEMBLY_GUIDE.md
 │   ├── SALESFORCE_DASHBOARD_VIEW.md
 │   ├── SANDBOX_BUILD_RUNBOOK.md
@@ -226,7 +228,7 @@ Expected output of `ls`: three entries, `assets`, `docs`, and `payloads`.
 `Git Bash`
 
 ```bash
-ls -lt ~/Downloads | grep -i -E "README|DATA_GLOSSARY|RUNBOOK|SEMANTIC|GAP_ANALYSIS|VALIDATION|DASHBOARD|ASSEMBLY|web_form_payload|lead_import"
+ls -lt ~/Downloads | grep -i -E "README|DATA_GLOSSARY|RUNBOOK|SEMANTIC|GAP_ANALYSIS|VALIDATION|DASHBOARD|FINDINGS|ASSEMBLY|web_form_payload|lead_import"
 ```
 
 The `-t` option lists the **newest first**.
@@ -254,6 +256,7 @@ cp ~/Downloads/SEMANTIC_TRANSLATION_MAP.md docs/
 cp ~/Downloads/AS_IS_TO_BE_GAP_ANALYSIS.md docs/
 cp ~/Downloads/VALIDATION_TEST_MATRIX.md docs/
 cp ~/Downloads/SALESFORCE_DASHBOARD_VIEW.md docs/
+cp ~/Downloads/FINDINGS_AND_RECOMMENDATIONS.md docs/
 cp ~/Downloads/LOCAL_ASSEMBLY_GUIDE.md docs/
 cp ~/Downloads/web_form_payload_sample.json payloads/
 cp ~/Downloads/lead_import_batch_01.csv payloads/
@@ -287,13 +290,14 @@ find . -type f | sort
 find . -type f | wc -l
 ```
 
-Expected result before the five assets exist: **10** lines from the first command, and the number `10` from the second.
+Expected result before the five assets exist: **11** lines from the first command, and the number `11` from the second.
 
 | Expected Entry |
 |:---|
 | `./DATA_GLOSSARY.md` |
 | `./README.md` |
 | `./docs/AS_IS_TO_BE_GAP_ANALYSIS.md` |
+| `./docs/FINDINGS_AND_RECOMMENDATIONS.md` |
 | `./docs/LOCAL_ASSEMBLY_GUIDE.md` |
 | `./docs/SALESFORCE_DASHBOARD_VIEW.md` |
 | `./docs/SANDBOX_BUILD_RUNBOOK.md` |
@@ -320,6 +324,8 @@ grep -c "Pipe-delimited list" docs/SANDBOX_BUILD_RUNBOOK.md
 grep -c "CR-01" docs/SANDBOX_BUILD_RUNBOOK.md
 grep -c "47 cases" docs/VALIDATION_TEST_MATRIX.md
 grep -c "Hosting Decision Record" docs/SALESFORCE_DASHBOARD_VIEW.md
+grep -c "SAMPLE ARTIFACT" docs/FINDINGS_AND_RECOMMENDATIONS.md
+grep -c "FINDINGS_AND_RECOMMENDATIONS.md" README.md
 grep -c "GT-12" docs/AS_IS_TO_BE_GAP_ANALYSIS.md
 grep -c "VR09_Country_Belongs_To_Territory" DATA_GLOSSARY.md
 grep -c "record_count" payloads/web_form_payload_sample.json
@@ -342,6 +348,8 @@ wc -l payloads/lead_import_batch_01.csv
 | `docs/SANDBOX_BUILD_RUNBOOK.md`, `CR-01` | 7 | An older copy, from before the `Country` dropdown change |
 | `docs/VALIDATION_TEST_MATRIX.md`, `47 cases` | 1 | An older copy that says 46 |
 | `docs/SALESFORCE_DASHBOARD_VIEW.md`, `Hosting Decision Record` | 1 | An older copy, or a wrong file |
+| `docs/FINDINGS_AND_RECOMMENDATIONS.md`, `SAMPLE ARTIFACT` | 1 | A wrong file |
+| `README.md`, `FINDINGS_AND_RECOMMENDATIONS.md` | 5 | An older `README.md` that does not link the findings document |
 | `docs/AS_IS_TO_BE_GAP_ANALYSIS.md`, `GT-12` | 1 | A wrong file |
 | `DATA_GLOSSARY.md`, `VR09_Country_Belongs_To_Territory` | 1 | A wrong file |
 | `payloads/web_form_payload_sample.json`, `record_count` | 1 | A wrong file |
@@ -359,10 +367,10 @@ wc -l payloads/lead_import_batch_01.csv
 `Git Bash`
 
 ```bash
-ls -l DATA_GLOSSARY.md docs/SEMANTIC_TRANSLATION_MAP.md docs/AS_IS_TO_BE_GAP_ANALYSIS.md docs/SANDBOX_BUILD_RUNBOOK.md docs/VALIDATION_TEST_MATRIX.md docs/SALESFORCE_DASHBOARD_VIEW.md
+ls -l DATA_GLOSSARY.md docs/SEMANTIC_TRANSLATION_MAP.md docs/AS_IS_TO_BE_GAP_ANALYSIS.md docs/SANDBOX_BUILD_RUNBOOK.md docs/VALIDATION_TEST_MATRIX.md docs/SALESFORCE_DASHBOARD_VIEW.md docs/FINDINGS_AND_RECOMMENDATIONS.md
 ```
 
-Expected output: six lines, one per file, and no error.
+Expected output: seven lines, one per file, and no error.
 
 ---
 
@@ -447,7 +455,7 @@ git add README.md DATA_GLOSSARY.md docs payloads
 git status
 ```
 
-Expected output: 10 files listed under `Changes to be committed`, and no files listed under `Untracked files`.
+Expected output: 11 files listed under `Changes to be committed`, and no files listed under `Untracked files`.
 
 > ⚠️ **[OPERATIONAL SYSTEM TRAP]**: A message such as `warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it` is a normal line-ending notice on `Windows`. It does not indicate an error, and it does not need to be fixed.
 
@@ -461,7 +469,7 @@ git log --oneline
 git show --stat HEAD
 ```
 
-Expected output: `git log --oneline` prints one line, and `git show --stat HEAD` lists the 10 committed files.
+Expected output: `git log --oneline` prints one line, and `git show --stat HEAD` lists the 11 committed files.
 
 ---
 
@@ -601,7 +609,7 @@ git ls-files | wc -l
 | First `grep` | **One** line, from `docs/VALIDATION_TEST_MATRIX.md`, which mentions the `@` character in a spreadsheet warning. Any other line is an email address that is not `example.com` and must be removed. |
 | Second `grep` | The lines in the files that discuss passwords or tokens in a procedural sense, such as the `GitHub` sign-in note. It must contain **no actual credential**. |
 | `git status` | `nothing to commit, working tree clean` |
-| `git ls-files` count | `16` once all assets and the `LICENSE` are committed. `10` before. |
+| `git ls-files` count | `17` once all assets and the `LICENSE` are committed. `11` before. |
 
 > ⚠️ **[OPERATIONAL SYSTEM TRAP]**: The second `grep` may print lines even though the repository is clean, because several documents use the words `password` and `token` in explanations. Read each line. The audit passes if none contains a real secret.
 
@@ -664,7 +672,7 @@ The repository is complete when all of the following are true.
 
 | # | Criterion |
 |:--|:---|
-| 1 | `git ls-files` prints 16 and `git status` reports a clean working tree |
+| 1 | `git ls-files` prints 17 and `git status` reports a clean working tree |
 | 2 | The four embedded images render on the `GitHub` `README.md`, and the dashboard link opens the full image |
 | 3 | The first audit command in section 9.1 returns only the one expected line |
 | 4 | The Execution Log in `docs/VALIDATION_TEST_MATRIX.md` has been completed, or the repository states nowhere that the tests passed |

@@ -2,7 +2,7 @@
 
 **A zero-script Salesforce RevOps build: a data dictionary, validation rules, territory queues and a native dashboard that turn messy web-form sign-ups into classified, routed Lead records. Synthetic data, free Developer Edition org.**
 
-> 📋 **[EXECUTIVE MEMO]**: *This repository documents a zero-script `Salesforce` build that converts unstructured marketing sign-up payloads into rigid, validated, territory-routed `Lead` records. Every artifact is a schema definition, a validation rule, a process map, or a data dictionary. No backend code, no custom `Apex`, and no integration middleware is used or required.*
+> 📋 **[EXECUTIVE MEMO]**: *This repository documents a zero-script `Salesforce` build that converts unstructured marketing sign-up payloads into rigid, validated, territory-routed `Lead` records. Every artifact is a schema definition, a validation rule, a process map, or a data dictionary. No backend code, no custom `Apex`, and no integration middleware is used or required. The findings that can be recomputed from the committed data, and the next steps for a business, are in [`docs/FINDINGS_AND_RECOMMENDATIONS.md`](docs/FINDINGS_AND_RECOMMENDATIONS.md).*
 
 ---
 
@@ -16,6 +16,7 @@
 | See the as-is and to-be process | [`docs/AS_IS_TO_BE_GAP_ANALYSIS.md`](docs/AS_IS_TO_BE_GAP_ANALYSIS.md) |
 | Read the test results | [`docs/VALIDATION_TEST_MATRIX.md`](docs/VALIDATION_TEST_MATRIX.md) |
 | See how the dashboard was built | [`docs/SALESFORCE_DASHBOARD_VIEW.md`](docs/SALESFORCE_DASHBOARD_VIEW.md) |
+| Read the findings and the recommended next steps | [`docs/FINDINGS_AND_RECOMMENDATIONS.md`](docs/FINDINGS_AND_RECOMMENDATIONS.md) |
 | Rebuild it in your own org | [`docs/SANDBOX_BUILD_RUNBOOK.md`](docs/SANDBOX_BUILD_RUNBOOK.md) |
 | Look up a field or token | [`DATA_GLOSSARY.md`](DATA_GLOSSARY.md) |
 
@@ -29,6 +30,7 @@
 | Test cases recorded | 47, all recorded as passed |
 | Routing exceptions on the dashboard | 0 of 4 leads |
 | Dashboard | 8 chart and table widgets and a footnote, in a `Salesforce` dashboard that exists only inside the org |
+| Findings and recommendations | 11 findings and 8 recommendations, each marked computed or proposed, in [`docs/FINDINGS_AND_RECOMMENDATIONS.md`](docs/FINDINGS_AND_RECOMMENDATIONS.md) |
 
 > ⚠️ **[CONSTRUCTED DATA]**: The four leads and the 47 test cases were written to exercise every rule. They are a design check of the build, not findings about a real pipeline.
 
@@ -238,6 +240,7 @@ salesforce-pipeline-lead-routing/
 │   ├── SANDBOX_BUILD_RUNBOOK.md           ← Exact build steps in the Developer Edition org
 │   ├── VALIDATION_TEST_MATRIX.md          ← Rule-by-rule test cases
 │   ├── SALESFORCE_DASHBOARD_VIEW.md       ← Reporting layer specification and build record
+│   ├── FINDINGS_AND_RECOMMENDATIONS.md    ← Computed findings, next steps and a cost frame
 │   └── LOCAL_ASSEMBLY_GUIDE.md            ← Local folder, Git, and publication procedure
 │
 ├── payloads/
@@ -263,6 +266,7 @@ salesforce-pipeline-lead-routing/
 | Document a repeatable build in a free `Salesforce Developer Edition` org | Claim a live production deployment |
 | Present a pipeline view as a native `Salesforce` dashboard on synthetic data | Claim that the dashboard can be opened from a public link, or that it reads a real pipeline |
 | State the 10-hour weekly manual effort as a scenario premise | Claim a measured time saving from a real employer |
+| Separate computed findings from proposals in [`docs/FINDINGS_AND_RECOMMENDATIONS.md`](docs/FINDINGS_AND_RECOMMENDATIONS.md) | Quote a hold rate from the 15-record batch. Its 11 holds (73.3%) reflect how the batch was written, and the hold rate on real sign-ups is the number that decides whether the design saves time |
 
 > ⚠️ **[ENVIRONMENT RISK]**: Free `Salesforce Developer Edition` orgs can be terminated by Salesforce after a period of inactivity. The screenshots in `assets/` and the specifications in this repository are the durable record of the build. Capture them while the org is active.
 
